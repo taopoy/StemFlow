@@ -28,11 +28,7 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
@@ -45,10 +41,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
+    button, input, select { font-family: inherit; color: inherit; }
 
     button {
       cursor: pointer;
@@ -57,14 +50,8 @@
       transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .app-shell {
       max-width: 1440px;
@@ -90,11 +77,7 @@
       backdrop-filter: blur(10px);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-logo {
       width: 40px;
@@ -116,6 +99,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge-model {
@@ -128,17 +112,9 @@
       border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex;
@@ -152,10 +128,7 @@
       border: 1px solid var(--border);
     }
 
-    .btn:hover:not(:disabled) {
-      background: var(--bg-card-hover);
-      border-color: #36496e;
-    }
+    .btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: #36496e; }
 
     .btn-primary {
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.22));
@@ -163,10 +136,7 @@
       color: #e0faff;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      border-color: var(--cyan);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
-    }
+    .btn-primary:hover:not(:disabled) { border-color: var(--cyan); box-shadow: 0 0 16px rgba(34, 211, 238, 0.2); }
 
     .btn-active {
       background: rgba(168, 85, 247, 0.22);
@@ -191,34 +161,20 @@
       background: rgba(52, 211, 153, 0.08);
     }
 
-    .led-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
+    .led-group { display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; color: var(--text-muted); }
 
     .led {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #334155;
-      box-shadow: none;
       transition: background-color 0.08s, box-shadow 0.08s;
     }
 
-    .led.in.lit {
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-    }
+    .led.in.lit { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .led.out.lit { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
 
-    .led.out.lit {
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
-
-    /* Transport & Model Strip */
+    /* Transport Strip */
     .transport-bar {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -230,18 +186,9 @@
       border-radius: var(--radius-lg);
     }
 
-    @media (max-width: 960px) {
-      .transport-bar {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 960px) { .transport-bar { grid-template-columns: 1fr; } }
 
-    .transport-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .transport-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .play-btn {
       width: 44px;
@@ -275,11 +222,7 @@
       text-align: center;
     }
 
-    .timeline-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .timeline-box { display: flex; flex-direction: column; gap: 6px; }
 
     .timeline-top {
       display: flex;
@@ -322,12 +265,7 @@
       transition: width 0.05s linear;
     }
 
-    .params-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .params-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .param-box {
       display: flex;
@@ -340,10 +278,7 @@
       font-size: 0.78rem;
     }
 
-    .param-box label {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+    .param-box label { color: var(--text-muted); font-weight: 600; }
 
     .param-box input[type="number"],
     .param-box select {
@@ -356,12 +291,9 @@
       color: var(--text-main);
     }
 
-    .param-box input[type="number"] {
-      width: 58px;
-      text-align: center;
-    }
+    .param-box input[type="number"] { width: 58px; text-align: center; }
 
-    /* Collapsible Panels (Model & KORG Nautilus) */
+    /* Drawers */
     .drawer-panel {
       display: none;
       padding: 16px 18px;
@@ -371,9 +303,7 @@
       box-shadow: var(--shadow);
     }
 
-    .drawer-panel.open {
-      display: block;
-    }
+    .drawer-panel.open { display: block; }
 
     .drawer-header {
       display: flex;
@@ -384,31 +314,12 @@
       flex-wrap: wrap;
     }
 
-    .drawer-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .drawer-title { font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 900px) {
-      .grid-2, .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .subcard {
       padding: 12px 14px;
@@ -420,11 +331,7 @@
       gap: 8px;
     }
 
-    .subcard-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--cyan);
-    }
+    .subcard-title { font-size: 0.82rem; font-weight: 700; color: var(--cyan); }
 
     .field-row {
       display: flex;
@@ -437,7 +344,7 @@
     .field-row input[type="text"],
     .field-row select {
       flex: 1;
-      max-width: 240px;
+      max-width: 260px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -457,7 +364,7 @@
       overflow-y: auto;
     }
 
-    /* Main Workspace Tabs */
+    /* Workspace */
     .workspace {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -479,11 +386,7 @@
       padding-bottom: 12px;
     }
 
-    .tabs-left {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .tabs-left { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .tab-btn {
       padding: 8px 14px;
@@ -514,38 +417,13 @@
       gap: 12px;
     }
 
-    .dropzone.dragover {
-      border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.1);
-    }
+    .dropzone.dragover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.1); }
+    .dropzone-info { display: flex; flex-direction: column; gap: 2px; }
+    .dropzone-main { font-size: 0.85rem; font-weight: 600; }
+    .dropzone-sub { font-size: 0.75rem; color: var(--text-muted); }
 
-    .dropzone-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .dropzone-main {
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .dropzone-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .progress-wrap {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--cyan);
-    }
-
-    .progress-wrap.active {
-      display: flex;
-    }
+    .progress-wrap { display: none; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--cyan); }
+    .progress-wrap.active { display: flex; }
 
     .progress-bar {
       width: 140px;
@@ -555,18 +433,10 @@
       overflow: hidden;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-    }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
 
     /* 6-Track Mixer */
-    .tracks-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .tracks-list { display: flex; flex-direction: column; gap: 10px; }
 
     .track-row {
       display: grid;
@@ -580,52 +450,19 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .track-row.muted {
-      opacity: 0.52;
-    }
-
-    .track-row.soloed {
-      border-color: rgba(251, 191, 36, 0.55);
-      background: rgba(251, 191, 36, 0.04);
-    }
+    .track-row.muted { opacity: 0.52; }
+    .track-row.soloed { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.04); }
 
     @media (max-width: 900px) {
-      .track-row {
-        grid-template-columns: 1fr auto;
-      }
-      .track-wave {
-        grid-column: 1 / -1;
-      }
+      .track-row { grid-template-columns: 1fr auto; }
+      .track-wave { grid-column: 1 / -1; }
     }
 
-    .track-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .track-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .track-name {
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .track-tag {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .track-ms {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .track-meta { display: flex; align-items: center; gap: 10px; }
+    .track-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+    .track-name { font-size: 0.88rem; font-weight: 700; }
+    .track-tag { font-size: 0.7rem; color: var(--text-muted); }
+    .track-ms { display: flex; align-items: center; gap: 6px; }
 
     .ms-btn {
       width: 30px;
@@ -638,17 +475,8 @@
       color: var(--text-muted);
     }
 
-    .ms-btn.mute.active {
-      background: rgba(251, 113, 133, 0.22);
-      border-color: var(--rose);
-      color: #fecdd3;
-    }
-
-    .ms-btn.solo.active {
-      background: rgba(251, 191, 36, 0.22);
-      border-color: var(--amber);
-      color: #fef08a;
-    }
+    .ms-btn.mute.active { background: rgba(251, 113, 133, 0.22); border-color: var(--rose); color: #fecdd3; }
+    .ms-btn.solo.active { background: rgba(251, 191, 36, 0.22); border-color: var(--amber); color: #fef08a; }
 
     .track-wave {
       position: relative;
@@ -660,11 +488,7 @@
       cursor: pointer;
     }
 
-    .track-wave canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .track-wave canvas { width: 100%; height: 100%; display: block; }
 
     .track-vol {
       display: flex;
@@ -675,11 +499,7 @@
       color: var(--text-muted);
     }
 
-    .track-vol input[type="range"] {
-      width: 82px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
+    .track-vol input[type="range"] { width: 82px; accent-color: var(--cyan); cursor: pointer; }
 
     .vu-meter {
       width: 10px;
@@ -701,15 +521,8 @@
     }
 
     /* Partition & Chords Tab */
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
 
     .score-toolbar {
       display: flex;
@@ -724,30 +537,12 @@
     }
 
     .score-controls-left,
-    .score-exports {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .score-exports { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    .chords-grid {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .chords-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
 
-    @media (max-width: 980px) {
-      .chords-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 540px) {
-      .chords-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    @media (max-width: 980px) { .chords-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .chords-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .chord-cell {
       padding: 9px 10px;
@@ -766,22 +561,9 @@
       box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
     }
 
-    .chord-bar-num {
-      font-size: 0.68rem;
-      color: var(--text-dim);
-      font-weight: 700;
-    }
-
-    .chord-name {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .chord-notes {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
+    .chord-bar-num { font-size: 0.68rem; color: var(--text-dim); font-weight: 700; }
+    .chord-name { font-size: 0.96rem; font-weight: 800; color: var(--text-main); }
+    .chord-notes { font-size: 0.7rem; color: var(--text-muted); }
 
     .notation-box {
       background: #f8fafc;
@@ -810,7 +592,6 @@
       color: #cbd5e1;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -830,34 +611,14 @@
       z-index: 999;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      .topbar, .transport-bar, .drawer-panel, .tabs-bar, .dropzone, .score-toolbar, .toast {
-        display: none !important;
-      }
-      .app-shell, .workspace, .tab-panel {
-        padding: 0 !important;
-        margin: 0 !important;
-        border: none !important;
-        box-shadow: none !important;
-        background: #ffffff !important;
-      }
-      .tab-panel.print-target {
-        display: flex !important;
-      }
-      .notation-box {
-        border: 1px solid #000 !important;
-        background: #fff !important;
-        color: #000 !important;
-      }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .topbar, .transport-bar, .drawer-panel, .tabs-bar, .dropzone, .score-toolbar, .toast { display: none !important; }
+      .app-shell, .workspace, .tab-panel { padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: #ffffff !important; }
+      .tab-panel.print-target { display: flex !important; }
+      .notation-box { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
     }
   </style>
 </head>
@@ -872,13 +633,13 @@
             <span>StemFlow</span>
             <span class="badge-model" id="activeModelBadge">BS-RoFormer + HTDemucs 6S</span>
           </div>
-          <div class="brand-sub">Split 6 pistes (dont Synthé) • Partition &amp; Accords exportables • KORG Nautilus MIDI</div>
+          <div class="brand-sub" id="headerArchSub">Architecture : Hybride WebAudio + Endpoint Neural • Portée Sol/Fa auto-cadrée</div>
         </div>
       </div>
 
       <div class="header-actions">
         <button type="button" class="btn btn-primary" id="toggleModelBtn">
-          <span>Modèle IA</span>
+          <span>Architecture &amp; Modèle</span>
         </button>
 
         <button type="button" class="btn" id="toggleKorgBtn">
@@ -895,17 +656,26 @@
       </div>
     </header>
 
-    <!-- Model & Inference Drawer -->
-    <section class="drawer-panel" id="modelDrawer" aria-label="Configuration du modèle de séparation">
+    <!-- Architecture & Model Drawer -->
+    <section class="drawer-panel" id="modelDrawer" aria-label="Choix de l'architecture de décodage et du modèle">
       <div class="drawer-header">
-        <div class="drawer-title">Modèle de séparation &amp; Moteur d'inférence</div>
+        <div class="drawer-title">Architecture de décodage &amp; Modèle de séparation</div>
         <button type="button" class="btn" id="closeModelBtn">Fermer</button>
       </div>
       <div class="grid-2">
         <div class="subcard">
-          <div class="subcard-title">Profil de séparation actif</div>
+          <div class="subcard-title">1. Architecture de décodage &amp; Modèle</div>
           <div class="field-row">
-            <label for="modelSelect">Modèle</label>
+            <label for="archSelect">Architecture</label>
+            <select id="archSelect">
+              <option value="hybrid_endpoint" selected>Hybride : Endpoint Neural (si dispo) + WebAudio</option>
+              <option value="spectral_midside">Local WebAudio : Filtrage Spectral &amp; Mid/Side</option>
+              <option value="multiband_6s">Local WebAudio : Décodage Multibande 6 Stems</option>
+              <option value="synth_demo">Synthèse Pure : Moteur Démo 6 Pistes</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="modelSelect">Profil Modèle</label>
             <select id="modelSelect">
               <option value="bs-roformer+htdemucs-6s" selected>BS-RoFormer + HTDemucs 6S (Recommandé)</option>
               <option value="bs-roformer-sw">BS-RoFormer SW (Voix &amp; Stems haute précision)</option>
@@ -913,19 +683,19 @@
               <option value="mel-band-roformer">Mel-Band RoFormer (Clarté &amp; Transitoires)</option>
             </select>
           </div>
-          <p class="dropzone-sub">
-            En local sans serveur GPU, l'import audio applique un traitement multibande/mid-side optimisé pour isoler au mieux les 6 pistes. Connectez un serveur d'inférence ci-contre pour un rendu neuronal complet.
+          <p class="dropzone-sub" id="archExplanation">
+            Sans serveur GPU externe, le navigateur applique un décodage/filtrage audio local (limité par nature par rapport à un vrai réseau neuronal lourd). Pour une séparation neuronale réelle, reliez un serveur d'inférence ci-contre.
           </p>
         </div>
 
         <div class="subcard">
-          <div class="subcard-title">Endpoint d'inférence externe (Optionnel — Python / Demucs / RoFormer)</div>
+          <div class="subcard-title">2. Endpoint d'inférence externe (Optionnel — Python / Demucs / RoFormer)</div>
           <div class="field-row">
             <label for="inferenceUrlInput">URL API</label>
             <input type="text" id="inferenceUrlInput" placeholder="http://127.0.0.1:8000/api/separate" />
           </div>
           <div class="field-row">
-            <span class="dropzone-sub" id="inferenceStatusText">Mode local navigateur actif</span>
+            <span class="dropzone-sub" id="inferenceStatusText">Mode décodage local navigateur actif</span>
             <button type="button" class="btn" id="testInferenceBtn">Tester l'endpoint</button>
           </div>
         </div>
@@ -1015,7 +785,7 @@
         <div class="timeline-top">
           <span>Mesure <strong id="currentBarDisplay">1 / 16</strong> • Temps <strong id="currentBeatDisplay">1</strong></span>
           <span class="chord-pill">Accord : <span id="liveChordDisplay">Cmaj7</span></span>
-          <span>Note : <strong id="liveNoteDisplay">C5</strong></span>
+          <span>Note : <strong id="liveNoteDisplay">Mi5</strong></span>
         </div>
         <div class="scrubber" id="scrubber" title="Cliquer pour déplacer la tête de lecture">
           <div class="scrubber-fill" id="scrubberFill"></div>
@@ -1030,7 +800,7 @@
         <div class="param-box">
           <label for="transposeInput">Tonalité</label>
           <input type="number" id="transposeInput" min="-12" max="12" value="0" />
-          <span id="keyLabelDisplay" style="font-weight:700; color:var(--violet);">Do Maj</span>
+          <span id="keyLabelDisplay" style="font-weight:700; color:var(--violet);">Do Maj (0 st)</span>
         </div>
       </div>
     </section>
@@ -1059,7 +829,7 @@
       <div class="dropzone" id="dropzone">
         <div class="dropzone-info">
           <div class="dropzone-main" id="sourceTrackTitle">Démo intégrée : « Neon Horizon (120 BPM) »</div>
-          <div class="dropzone-sub">Glissez-déposez un fichier audio (MP3, WAV, OGG, FLAC) ou choisissez un fichier pour lancer la séparation 6 pistes.</div>
+          <div class="dropzone-sub">Glissez-déposez un fichier audio (MP3, WAV, OGG, FLAC) ou choisissez un fichier selon l'architecture choisie.</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <input type="file" id="audioFileInput" accept="audio/*" hidden />
@@ -1077,9 +847,18 @@
       <section class="tab-panel" id="scorePanel" role="tabpanel">
         <div class="score-toolbar">
           <div class="score-controls-left">
-            <button type="button" class="btn btn-primary" id="viewNotationBtn">Vue Portée SVG</button>
+            <button type="button" class="btn btn-primary" id="viewNotationBtn">Vue Portée</button>
             <button type="button" class="btn" id="viewPianoRollBtn">Vue Piano Roll</button>
-            <span class="dropzone-sub" id="scoreKeySummary">Tonalité : Do Majeur (+0 demi-tons)</span>
+
+            <div class="param-box" style="padding:4px 8px;">
+              <label for="clefSelect">Clé</label>
+              <select id="clefSelect">
+                <option value="treble" selected>Clé de Sol (𝄞)</option>
+                <option value="bass">Clé de Fa (𝄢)</option>
+              </select>
+            </div>
+
+            <span class="dropzone-sub" id="scoreKeySummary">Tonalité : Do Maj (0 st) • Cadrage auto dans la portée</span>
           </div>
 
           <div class="score-exports">
@@ -1120,7 +899,25 @@
       const NOTE_NAMES = ["Do", "Do#", "Ré", "Ré#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
       const CHORD_ROOT_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
-      // 16-bar progression (each bar = 4 beats)
+      const ARCH_INFO = {
+        hybrid_endpoint: {
+          label: "Hybride Endpoint + WebAudio",
+          desc: "Tente d'abord l'endpoint d'inférence si configuré, sinon applique un décodage/filtrage audio local dans le navigateur."
+        },
+        spectral_midside: {
+          label: "Local Spectral & Mid/Side",
+          desc: "Séparation locale par filtrage fréquentiel et traitement stéréo/mid-side dans le navigateur."
+        },
+        multiband_6s: {
+          label: "Local Multibande 6 Stems",
+          desc: "Découpage multibande local dédié aux 6 pistes (Voix, Batterie, Basse, Guitare, Piano, Synthé)."
+        },
+        synth_demo: {
+          label: "Synthèse Démo 6 Pistes",
+          desc: "Utilise le moteur de synthèse WebAudio interne sur 6 pistes indépendantes."
+        }
+      };
+
       const BASE_CHORDS = [
         { bar: 1, root: 0, quality: "maj7", notes: [60, 64, 67, 71] },
         { bar: 2, root: 0, quality: "maj7", notes: [60, 64, 67, 71] },
@@ -1140,7 +937,6 @@
         { bar: 16, root: 7, quality: "7",   notes: [55, 59, 62, 65] }
       ];
 
-      // Melody notes across the 16 bars: { bar, beat (0..3), durBeats, midi }
       const BASE_MELODY = [
         { bar: 1, beat: 0.0, dur: 1.0, midi: 76 },
         { bar: 1, beat: 1.5, dur: 0.5, midi: 79 },
@@ -1186,22 +982,21 @@
         { bar: 16, beat: 2.0, dur: 2.0, midi: 72 }
       ];
 
-      // Synth arpeggio/lead pattern per bar: step beats in 0..3.5
-      const SYNTH_PATTERN_BEATS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5];
-
       // =========================================================================
       // 2. APPLICATION STATE
       // =========================================================================
       const state = {
+        architecture: "hybrid_endpoint",
         model: "bs-roformer+htdemucs-6s",
         inferenceUrl: "",
+        clef: "treble", // "treble" | "bass"
         isPlaying: false,
         loopEnabled: true,
         metronomeEnabled: false,
         bpm: 120,
         transpose: 0,
         currentTime: 0,
-        duration: 32, // 16 bars * 4 beats @ 120 BPM = 32s
+        duration: 32,
         activeTab: "mixer",
         scoreViewMode: "notation", // "notation" | "pianoroll"
         sourceName: "Démo intégrée : « Neon Horizon (120 BPM) »",
@@ -1223,8 +1018,7 @@
           bleCharacteristic: null,
           route: "synth_only",
           synthChannel: 6,
-          korgOnlyMode: false,
-          activeSentNotes: new Set()
+          korgOnlyMode: false
         }
       };
 
@@ -1235,9 +1029,12 @@
 
       const dom = {
         activeModelBadge: $("activeModelBadge"),
+        headerArchSub: $("headerArchSub"),
         modelDrawer: $("modelDrawer"),
         toggleModelBtn: $("toggleModelBtn"),
         closeModelBtn: $("closeModelBtn"),
+        archSelect: $("archSelect"),
+        archExplanation: $("archExplanation"),
         modelSelect: $("modelSelect"),
         inferenceUrlInput: $("inferenceUrlInput"),
         inferenceStatusText: $("inferenceStatusText"),
@@ -1295,6 +1092,7 @@
 
         viewNotationBtn: $("viewNotationBtn"),
         viewPianoRollBtn: $("viewPianoRollBtn"),
+        clefSelect: $("clefSelect"),
         scoreKeySummary: $("scoreKeySummary"),
         exportMidiBtn: $("exportMidiBtn"),
         exportSvgBtn: $("exportSvgBtn"),
@@ -1370,6 +1168,21 @@
         }));
       }
 
+      // Fits any MIDI note cleanly within the chosen clef's staff range by shifting octaves
+      function fitMidiToClefStaff(midi, clef) {
+        let m = Math.round(midi);
+        if (clef === "bass") {
+          // Comfortable bass staff range: E2 (40) to G4 (67)
+          while (m > 67) m -= 12;
+          while (m < 40) m += 12;
+        } else {
+          // Comfortable treble staff range: C4 (60) to A5 (81)
+          while (m > 81) m -= 12;
+          while (m < 60) m += 12;
+        }
+        return m;
+      }
+
       function getKeyLabel() {
         const keyPc = (((0 + state.transpose) % 12) + 12) % 12;
         const sign = state.transpose > 0 ? `+${state.transpose}` : `${state.transpose}`;
@@ -1399,7 +1212,7 @@
       }
 
       // =========================================================================
-      // 5. WEB AUDIO ENGINE (6 STEMS SYNTHESIS + FILE MULTIBAND SPLIT)
+      // 5. WEB AUDIO ENGINE
       // =========================================================================
       const audioEngine = {
         ctx: null,
@@ -1432,1396 +1245,5 @@
         },
 
         computeTrackGain(track) {
-          if (track.id === "synth" && state.midi.korgOnlyMode) {
-            return 0;
-          }
+          if (track.id === "synth" && state.midi.korgOnlyMode) return 0;
           const anySolo = state.tracks.some((x) => x.solo);
-          if (track.muted) return 0;
-          if (anySolo && !track.solo) return 0;
-          return track.volume;
-        },
-
-        updateAllGains() {
-          if (!this.ctx) return;
-          const now = this.ctx.currentTime;
-          for (const t of state.tracks) {
-            const node = this.trackGains[t.id];
-            if (node) {
-              node.gain.setTargetAtTime(this.computeTrackGain(t), now, 0.02);
-            }
-          }
-        },
-
-        stopCustomSources() {
-          for (const src of this.customSources) {
-            try {
-              src.stop();
-              src.disconnect();
-            } catch (_) {}
-          }
-          this.customSources = [];
-        },
-
-        startCustomBufferAt(offsetSec) {
-          this.stopCustomSources();
-          if (!state.customAudioBuffer || !this.ctx) return;
-          const buf = state.customAudioBuffer;
-          const clampedOffset = Math.max(0, Math.min(offsetSec, Math.max(0, buf.duration - 0.05)));
-
-          for (const t of state.tracks) {
-            const src = this.ctx.createBufferSource();
-            src.buffer = buf;
-            src.loop = state.loopEnabled;
-
-            // Multiband / spectral shaping per stem
-            const filter = this.ctx.createBiquadFilter();
-            if (t.id === "bass") {
-              filter.type = "lowpass";
-              filter.frequency.value = 240;
-              filter.Q.value = 1.2;
-            } else if (t.id === "drums") {
-              filter.type = "highpass";
-              filter.frequency.value = 110;
-              filter.Q.value = 0.7;
-            } else if (t.id === "vocals") {
-              filter.type = "bandpass";
-              filter.frequency.value = 1650;
-              filter.Q.value = 1.1;
-            } else if (t.id === "guitar") {
-              filter.type = "bandpass";
-              filter.frequency.value = 950;
-              filter.Q.value = 0.9;
-            } else if (t.id === "piano") {
-              filter.type = "peaking";
-              filter.frequency.value = 1200;
-              filter.gain.value = 3.5;
-              filter.Q.value = 1.0;
-            } else {
-              // Synth stem
-              filter.type = "highshelf";
-              filter.frequency.value = 2200;
-              filter.gain.value = 4.0;
-            }
-
-            const stemGain = this.ctx.createGain();
-            stemGain.gain.value = t.id === "synth" ? 0.65 : 0.75;
-
-            src.connect(filter);
-            filter.connect(stemGain);
-            stemGain.connect(this.trackGains[t.id]);
-            src.start(0, clampedOffset);
-            this.customSources.push(src);
-          }
-        },
-
-        resetStepCursors() {
-          this.lastStepIndex = -1;
-          this.lastBeatInt = -1;
-          this.lastChordBar = -1;
-          this.lastMelodyKey = "";
-        },
-
-        triggerMetronome(isDownbeat) {
-          if (!state.metronomeEnabled || !this.ctx) return;
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(isDownbeat ? 1180 : 820, now);
-          g.gain.setValueAtTime(0.16, now);
-          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.055);
-          osc.connect(g);
-          g.connect(this.masterGain);
-          osc.start(now);
-          osc.stop(now + 0.06);
-        },
-
-        triggerDrumStep(stepInBar) {
-          if (!this.ctx || state.hasCustomAudio) return;
-          const out = this.trackGains.drums;
-          if (!out) return;
-          const now = this.ctx.currentTime;
-
-          // Kick on 0, 2, 3.5
-          if (stepInBar === 0 || stepInBar === 4 || stepInBar === 7) {
-            const osc = this.ctx.createOscillator();
-            const g = this.ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(145, now);
-            osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-            g.gain.setValueAtTime(0.55, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-            osc.connect(g);
-            g.connect(out);
-            osc.start(now);
-            osc.stop(now + 0.17);
-            state.tracks[1].level = Math.max(state.tracks[1].level, 0.9);
-          }
-
-          // Snare on 2 and 6 (beats 2 and 4)
-          if (stepInBar === 2 || stepInBar === 6) {
-            const bufferSize = Math.floor(this.ctx.sampleRate * 0.11);
-            const noiseBuf = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-            const data = noiseBuf.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-            const noise = this.ctx.createBufferSource();
-            noise.buffer = noiseBuf;
-            const hp = this.ctx.createBiquadFilter();
-            hp.type = "highpass";
-            hp.frequency.value = 1100;
-            const g = this.ctx.createGain();
-            g.gain.setValueAtTime(0.32, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-            noise.connect(hp);
-            hp.connect(g);
-            g.connect(out);
-            noise.start(now);
-            state.tracks[1].level = Math.max(state.tracks[1].level, 0.75);
-          }
-
-          // Closed hi-hat on 8th notes
-          const hat = this.ctx.createOscillator();
-          const hatGain = this.ctx.createGain();
-          hat.type = "square";
-          hat.frequency.setValueAtTime(6800, now);
-          const hpHat = this.ctx.createBiquadFilter();
-          hpHat.type = "highpass";
-          hpHat.frequency.value = 5500;
-          hatGain.gain.setValueAtTime(0.08, now);
-          hatGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
-          hat.connect(hpHat);
-          hpHat.connect(hatGain);
-          hatGain.connect(out);
-          hat.start(now);
-          hat.stop(now + 0.05);
-          state.tracks[1].level = Math.max(state.tracks[1].level, 0.45);
-        },
-
-        triggerBassAndPianoChord(chord, secPerBeat) {
-          if (!this.ctx || state.hasCustomAudio) return;
-          const now = this.ctx.currentTime;
-          const barDur = secPerBeat * 4;
-
-          // Bass root note
-          const bassOut = this.trackGains.bass;
-          if (bassOut) {
-            const bassMidi = chord.notes[0] - 24;
-            const osc = this.ctx.createOscillator();
-            const lp = this.ctx.createBiquadFilter();
-            const g = this.ctx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(midiToFreq(bassMidi), now);
-            lp.type = "lowpass";
-            lp.frequency.setValueAtTime(380, now);
-            g.gain.setValueAtTime(0.36, now);
-            g.gain.exponentialRampToValueAtTime(0.002, now + barDur * 0.92);
-            osc.connect(lp);
-            lp.connect(g);
-            g.connect(bassOut);
-            osc.start(now);
-            osc.stop(now + barDur * 0.95);
-            state.tracks[2].level = Math.max(state.tracks[2].level, 0.82);
-          }
-
-          // Piano chord pad
-          const pianoOut = this.trackGains.piano;
-          if (pianoOut) {
-            for (const midiNote of chord.notes) {
-              const osc = this.ctx.createOscillator();
-              const g = this.ctx.createGain();
-              osc.type = "triangle";
-              osc.frequency.setValueAtTime(midiToFreq(midiNote), now);
-              g.gain.setValueAtTime(0.001, now);
-              g.gain.linearRampToValueAtTime(0.14, now + 0.04);
-              g.gain.exponentialRampToValueAtTime(0.001, now + barDur * 0.96);
-              osc.connect(g);
-              g.connect(pianoOut);
-              osc.start(now);
-              osc.stop(now + barDur * 0.98);
-            }
-            state.tracks[4].level = Math.max(state.tracks[4].level, 0.72);
-          }
-
-          // Guitar gentle comping
-          const guitarOut = this.trackGains.guitar;
-          if (guitarOut) {
-            const arpNotes = [chord.notes[0], chord.notes[1], chord.notes[2]];
-            arpNotes.forEach((m, idx) => {
-              const t0 = now + idx * (secPerBeat * 0.5);
-              const osc = this.ctx.createOscillator();
-              const g = this.ctx.createGain();
-              osc.type = "sine";
-              osc.frequency.setValueAtTime(midiToFreq(m + 12), t0);
-              g.gain.setValueAtTime(0.11, t0);
-              g.gain.exponentialRampToValueAtTime(0.001, t0 + secPerBeat * 0.75);
-              osc.connect(g);
-              g.connect(guitarOut);
-              osc.start(t0);
-              osc.stop(t0 + secPerBeat * 0.8);
-            });
-            state.tracks[3].level = Math.max(state.tracks[3].level, 0.55);
-          }
-        },
-
-        triggerLeadAndVocals(noteObj, secPerBeat) {
-          if (!this.ctx || state.hasCustomAudio) return;
-          const now = this.ctx.currentTime;
-          const durSec = Math.max(0.08, noteObj.dur * secPerBeat * 0.92);
-
-          // Vocals lead
-          const vocOut = this.trackGains.vocals;
-          if (vocOut) {
-            const osc = this.ctx.createOscillator();
-            const lp = this.ctx.createBiquadFilter();
-            const g = this.ctx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(midiToFreq(noteObj.midi), now);
-            lp.type = "lowpass";
-            lp.frequency.setValueAtTime(2100, now);
-            g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.18, now + 0.03);
-            g.gain.exponentialRampToValueAtTime(0.001, now + durSec);
-            osc.connect(lp);
-            lp.connect(g);
-            g.connect(vocOut);
-            osc.start(now);
-            osc.stop(now + durSec + 0.02);
-            state.tracks[0].level = Math.max(state.tracks[0].level, 0.78);
-          }
-        },
-
-        triggerSynthStep(chord, stepInBar, secPerBeat) {
-          const arpMidi = chord.notes[stepInBar % chord.notes.length] + 12;
-          const durSec = secPerBeat * 0.42;
-
-          // Send MIDI out to KORG Nautilus if connected
-          midiManager.sendNotePulse(arpMidi, 92, durSec * 1000, state.midi.synthChannel);
-
-          if (!this.ctx || state.hasCustomAudio || state.midi.korgOnlyMode) return;
-          const synthOut = this.trackGains.synth;
-          if (!synthOut) return;
-
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const filter = this.ctx.createBiquadFilter();
-          const g = this.ctx.createGain();
-
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(midiToFreq(arpMidi), now);
-
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(900 + (stepInBar % 4) * 550, now);
-          filter.Q.value = 3.2;
-
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(0.19, now + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, now + durSec);
-
-          osc.connect(filter);
-          filter.connect(g);
-          g.connect(synthOut);
-          osc.start(now);
-          osc.stop(now + durSec + 0.02);
-
-          state.tracks[5].level = Math.max(state.tracks[5].level, 0.85);
-        },
-
-        playPreviewNote(midiNote, durationMs = 320) {
-          this.ensureContext();
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(midiToFreq(midiNote), now);
-          g.gain.setValueAtTime(0.22, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000);
-          osc.connect(g);
-          g.connect(this.masterGain);
-          osc.start(now);
-          osc.stop(now + durationMs / 1000 + 0.02);
-        },
-
-        stepTick(dt) {
-          state.currentTime += dt;
-          if (state.currentTime >= state.duration) {
-            if (state.loopEnabled) {
-              state.currentTime = state.currentTime % state.duration;
-              this.resetStepCursors();
-              if (state.hasCustomAudio) {
-                this.startCustomBufferAt(state.currentTime);
-              }
-            } else {
-              state.currentTime = state.duration;
-              pausePlayback();
-              return;
-            }
-          }
-
-          const { secPerBeat, totalBeats, barIndex, beatInBar } = getPlaybackPosition();
-          const beatInt = Math.floor(totalBeats);
-          if (beatInt !== this.lastBeatInt) {
-            this.lastBeatInt = beatInt;
-            this.triggerMetronome(beatInt % 4 === 0);
-          }
-
-          const chords = getTransposedChords();
-          const currentChord = chords[barIndex] || chords[0];
-          if (barIndex !== this.lastChordBar) {
-            this.lastChordBar = barIndex;
-            this.triggerBassAndPianoChord(currentChord, secPerBeat);
-          }
-
-          // 8th-note steps per bar (0..7)
-          const eighthStepIndex = Math.floor(totalBeats * 2);
-          if (eighthStepIndex !== this.lastStepIndex) {
-            this.lastStepIndex = eighthStepIndex;
-            const stepInBar = eighthStepIndex % 8;
-            this.triggerDrumStep(stepInBar);
-            this.triggerSynthStep(currentChord, stepInBar, secPerBeat);
-          }
-
-          const activeMel = getActiveMelodyNoteAtBeat(totalBeats);
-          const melKey = activeMel ? `${activeMel.bar}-${activeMel.beat}-${activeMel.midi}` : "none";
-          if (melKey !== this.lastMelodyKey) {
-            this.lastMelodyKey = melKey;
-            if (activeMel) {
-              this.triggerLeadAndVocals(activeMel, secPerBeat);
-            }
-          }
-
-          // Decay VU levels smoothly
-          for (const t of state.tracks) {
-            t.level = Math.max(0, t.level - dt * 2.8);
-          }
-        }
-      };
-
-      // =========================================================================
-      // 6. KORG NAUTILUS MIDI (WEB MIDI USB + WEB BLUETOOTH BLE)
-      // =========================================================================
-      const BLE_MIDI_SERVICE_UUID = "03b80e5a-ede8-4b33-a751-6ce34ec4c70a";
-      const BLE_MIDI_CHAR_UUID = "7772e5db-3868-4112-a1a9-f2669d106bf3";
-
-      const midiManager = {
-        flashLed(type) {
-          const el = type === "in" ? dom.ledMidiIn : dom.ledMidiOut;
-          if (!el) return;
-          el.classList.add("lit");
-          clearTimeout(el._t);
-          el._t = setTimeout(() => el.classList.remove("lit"), 110);
-        },
-
-        updatePillState() {
-          const hasUsbOut = Boolean(state.midi.selectedOutputId);
-          const hasUsbIn = Boolean(state.midi.selectedInputId);
-          const hasBle = Boolean(state.midi.bleCharacteristic);
-          const connected = hasUsbOut || hasUsbIn || hasBle;
-          dom.midiStatusPill.classList.toggle("connected", connected);
-          if (hasBle) {
-            dom.midiStatusText.textContent = "KORG BLE Connecté";
-          } else if (hasUsbOut || hasUsbIn) {
-            dom.midiStatusText.textContent = "MIDI USB Actif";
-          } else {
-            dom.midiStatusText.textContent = "MIDI Déconnecté";
-          }
-        },
-
-        async initUsbMidi() {
-          if (!navigator.requestMIDIAccess) {
-            logMidi("Web MIDI API non supportée sur ce navigateur.");
-            return;
-          }
-          try {
-            const access = await navigator.requestMIDIAccess({ sysex: false });
-            state.midi.access = access;
-            access.onstatechange = () => this.populateUsbPorts();
-            this.populateUsbPorts();
-            logMidi("Interface USB MIDI scannée.");
-          } catch (err) {
-            logMidi(`Accès USB MIDI refusé ou indisponible : ${err.message}`);
-          }
-        },
-
-        populateUsbPorts() {
-          const access = state.midi.access;
-          const outSel = dom.midiOutputSelect;
-          const inSel = dom.midiInputSelect;
-          outSel.innerHTML = `<option value="">Aucune sortie sélectionnée</option>`;
-          inSel.innerHTML = `<option value="">Aucune entrée sélectionnée</option>`;
-
-          if (!access) return;
-
-          let autoKorgOut = "";
-          let autoKorgIn = "";
-
-          for (const out of access.outputs.values()) {
-            const opt = document.createElement("option");
-            opt.value = out.id;
-            opt.textContent = out.name || out.id;
-            outSel.appendChild(opt);
-            if (/korg|nautilus/i.test(out.name || "") && !autoKorgOut) {
-              autoKorgOut = out.id;
-            }
-          }
-
-          for (const inp of access.inputs.values()) {
-            const opt = document.createElement("option");
-            opt.value = inp.id;
-            opt.textContent = inp.name || inp.id;
-            inSel.appendChild(opt);
-            if (/korg|nautilus/i.test(inp.name || "") && !autoKorgIn) {
-              autoKorgIn = inp.id;
-            }
-            inp.onmidimessage = (ev) => this.handleIncomingMidi(ev.data);
-          }
-
-          if (autoKorgOut && !state.midi.selectedOutputId) {
-            state.midi.selectedOutputId = autoKorgOut;
-            logMidi("KORG Nautilus détecté en sortie USB MIDI.");
-          }
-          if (autoKorgIn && !state.midi.selectedInputId) {
-            state.midi.selectedInputId = autoKorgIn;
-          }
-
-          outSel.value = state.midi.selectedOutputId;
-          inSel.value = state.midi.selectedInputId;
-          this.updatePillState();
-        },
-
-        async connectBluetoothMidi() {
-          if (!navigator.bluetooth) {
-            showToast("Web Bluetooth indisponible sur ce navigateur");
-            logMidi("Web Bluetooth API non disponible.");
-            return;
-          }
-          try {
-            logMidi("Recherche d'un périphérique Bluetooth MIDI (KORG Nautilus)...");
-            const device = await navigator.bluetooth.requestDevice({
-              filters: [{ services: [BLE_MIDI_SERVICE_UUID] }],
-              optionalServices: [BLE_MIDI_SERVICE_UUID]
-            });
-            state.midi.bleDevice = device;
-            device.addEventListener("gattserverdisconnected", () => {
-              state.midi.bleCharacteristic = null;
-              this.updatePillState();
-              logMidi("KORG Bluetooth MIDI déconnecté.");
-            });
-
-            const server = await device.gatt.connect();
-            const service = await server.getPrimaryService(BLE_MIDI_SERVICE_UUID);
-            const char = await service.getCharacteristic(BLE_MIDI_CHAR_UUID);
-            state.midi.bleCharacteristic = char;
-            await char.startNotifications();
-            char.addEventListener("characteristicvaluechanged", (ev) => {
-              const dv = ev.target.value;
-              const bytes = [];
-              for (let i = 0; i < dv.byteLength; i++) bytes.push(dv.getUint8(i));
-              // BLE MIDI packets often have header byte(s) + timestamp byte
-              if (bytes.length >= 3) {
-                for (let i = 0; i < bytes.length - 2; i++) {
-                  const st = bytes[i];
-                  if ((st & 0x80) !== 0 && st !== 0xf0) {
-                    this.handleIncomingMidi([st, bytes[i + 1] & 0x7f, bytes[i + 2] & 0x7f]);
-                    break;
-                  }
-                }
-              }
-            });
-
-            this.updatePillState();
-            logMidi(`Connecté en Bluetooth BLE à : ${device.name || "KORG MIDI"}`);
-            showToast("KORG connecté en Bluetooth MIDI");
-          } catch (err) {
-            logMidi(`Connexion BLE annulée ou échouée : ${err.message}`);
-          }
-        },
-
-        sendRawMidi(bytes) {
-          const clean = bytes.map((b) => b & 0xff);
-          let sent = false;
-
-          if (state.midi.access && state.midi.selectedOutputId) {
-            const out = state.midi.access.outputs.get(state.midi.selectedOutputId);
-            if (out) {
-              try {
-                out.send(clean);
-                sent = true;
-              } catch (_) {}
-            }
-          }
-
-          if (state.midi.bleCharacteristic && clean.length >= 3) {
-            // Standard BLE MIDI packet: [header=0x80, timestamp=0x80, status, d1, d2]
-            const packet = new Uint8Array([0x80, 0x80, ...clean]);
-            state.midi.bleCharacteristic.writeValue(packet).catch(() => {});
-            sent = true;
-          }
-
-          if (sent) {
-            this.flashLed("out");
-          }
-          return sent;
-        },
-
-        sendNotePulse(midiNote, velocity = 90, durationMs = 180, channel = 6) {
-          const chZero = Math.max(0, Math.min(15, (channel || 6) - 1));
-          const note = Math.max(0, Math.min(127, Math.round(midiNote)));
-          const vel = Math.max(1, Math.min(127, Math.round(velocity)));
-          this.sendRawMidi([0x90 | chZero, note, vel]);
-          setTimeout(() => {
-            this.sendRawMidi([0x80 | chZero, note, 0]);
-          }, Math.max(40, durationMs));
-        },
-
-        sendProgramChange(programNum, channel = 6) {
-          const chZero = Math.max(0, Math.min(15, (channel || 6) - 1));
-          const prog = Math.max(0, Math.min(127, parseInt(programNum, 10) || 0));
-          const ok = this.sendRawMidi([0xc0 | chZero, prog]);
-          logMidi(`Program Change #${prog} envoyé sur canal ${chZero + 1}${ok ? "" : " (aucune sortie active)"}`);
-        },
-
-        sendAllNotesOff() {
-          for (let ch = 0; ch < 16; ch++) {
-            this.sendRawMidi([0xb0 | ch, 123, 0]);
-          }
-          logMidi("Panic CC123 (All Notes Off) envoyé.");
-        },
-
-        handleIncomingMidi(data) {
-          if (!data || data.length < 2) return;
-          this.flashLed("in");
-          const status = data[0] & 0xf0;
-          const d1 = data[1] & 0x7f;
-          const d2 = data.length > 2 ? data[2] & 0x7f : 0;
-
-          if (status === 0x90 && d2 > 0) {
-            dom.liveNoteDisplay.textContent = `${midiToFrenchNote(d1)} (MIDI)`;
-            audioEngine.playPreviewNote(d1, 220);
-            logMidi(`Note ON reçue : ${midiToFrenchNote(d1)} (vel ${d2})`);
-          } else if (status === 0x80 || (status === 0x90 && d2 === 0)) {
-            logMidi(`Note OFF reçue : ${midiToFrenchNote(d1)}`);
-          }
-        }
-      };
-
-      // =========================================================================
-      // 7. WAVEFORMS & MIXER RENDERING
-      // =========================================================================
-      function generatePeaks(trackIndex) {
-        const count = 180;
-        const arr = new Float32Array(count);
-        for (let i = 0; i < count; i++) {
-          const x = i / count;
-          let v = 0.25;
-          if (trackIndex === 0) {
-            // Vocals: phrases with pauses
-            const env = Math.pow(Math.abs(Math.sin(x * Math.PI * 6)), 1.3);
-            v = 0.15 + env * 0.72;
-          } else if (trackIndex === 1) {
-            // Drums: sharp regular transients
-            const beatPos = (x * 64) % 1;
-            v = beatPos < 0.22 ? 0.92 : 0.22 + 0.12 * Math.sin(i * 1.7);
-          } else if (trackIndex === 2) {
-            // Bass: steady low groove
-            v = 0.48 + 0.35 * Math.sin(x * Math.PI * 16);
-          } else if (trackIndex === 3) {
-            // Guitar: rhythmic strum
-            v = 0.3 + 0.45 * Math.abs(Math.cos(x * Math.PI * 12));
-          } else if (trackIndex === 4) {
-            // Piano: chord blocks
-            const barPos = (x * 16) % 1;
-            v = barPos < 0.75 ? 0.55 + 0.2 * Math.sin(i * 0.5) : 0.2;
-          } else {
-            // Synth: bright arpeggio waves
-            const stepPos = (x * 128) % 1;
-            v = stepPos < 0.55 ? 0.78 : 0.28;
-          }
-          arr[i] = Math.min(1, Math.max(0.06, v));
-        }
-        return arr;
-      }
-
-      function renderMixerTracks() {
-        dom.tracksList.innerHTML = "";
-        state.tracks.forEach((t, idx) => {
-          if (!t.peaks || !t.peaks.length) {
-            t.peaks = generatePeaks(idx);
-          }
-
-          const row = document.createElement("div");
-          row.className = "track-row";
-          row.id = `trackRow-${t.id}`;
-
-          const meta = document.createElement("div");
-          meta.className = "track-meta";
-          meta.innerHTML = `
-            <span class="track-dot" style="background:${t.color}; box-shadow: 0 0 10px ${t.color}66;"></span>
-            <div>
-              <div class="track-name">${escapeHtml(t.name)}</div>
-              <div class="track-tag">${escapeHtml(t.tag)}</div>
-            </div>
-          `;
-
-          const ms = document.createElement("div");
-          ms.className = "track-ms";
-          const muteBtn = document.createElement("button");
-          muteBtn.type = "button";
-          muteBtn.className = "ms-btn mute";
-          muteBtn.textContent = "M";
-          muteBtn.title = `Couper ${t.name}`;
-          muteBtn.addEventListener("click", () => {
-            t.muted = !t.muted;
-            syncMixerButtonsAndGains();
-          });
-
-          const soloBtn = document.createElement("button");
-          soloBtn.type = "button";
-          soloBtn.className = "ms-btn solo";
-          soloBtn.textContent = "S";
-          soloBtn.title = `Solo ${t.name}`;
-          soloBtn.addEventListener("click", () => {
-            t.solo = !t.solo;
-            syncMixerButtonsAndGains();
-          });
-          ms.append(muteBtn, soloBtn);
-
-          const waveWrap = document.createElement("div");
-          waveWrap.className = "track-wave";
-          waveWrap.title = `Cliquer pour positionner la lecture sur ${t.name}`;
-          const canvas = document.createElement("canvas");
-          canvas.width = 760;
-          canvas.height = 54;
-          waveWrap.appendChild(canvas);
-          waveWrap.addEventListener("click", (e) => {
-            const rect = waveWrap.getBoundingClientRect();
-            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-            seekToTime(ratio * state.duration);
-          });
-
-          const volBox = document.createElement("div");
-          volBox.className = "track-vol";
-          const slider = document.createElement("input");
-          slider.type = "range";
-          slider.min = "0";
-          slider.max = "1.2";
-          slider.step = "0.01";
-          slider.value = String(t.volume);
-          const volLabel = document.createElement("span");
-          volLabel.textContent = `${Math.round(t.volume * 100)}%`;
-          slider.addEventListener("input", () => {
-            t.volume = parseFloat(slider.value);
-            volLabel.textContent = `${Math.round(t.volume * 100)}%`;
-            audioEngine.updateAllGains();
-          });
-          volBox.append(slider, volLabel);
-
-          const vu = document.createElement("div");
-          vu.className = "vu-meter";
-          const vuFill = document.createElement("div");
-          vuFill.className = "vu-fill";
-          vuFill.id = `vuFill-${t.id}`;
-          vu.appendChild(vuFill);
-
-          row.append(meta, ms, waveWrap, volBox, vu);
-          dom.tracksList.appendChild(row);
-        });
-
-        syncMixerButtonsAndGains();
-        drawAllWaveforms();
-      }
-
-      function syncMixerButtonsAndGains() {
-        const anySolo = state.tracks.some((x) => x.solo);
-        for (const t of state.tracks) {
-          const row = $(`trackRow-${t.id}`);
-          if (!row) continue;
-          row.classList.toggle("muted", t.muted || (anySolo && !t.solo));
-          row.classList.toggle("soloed", t.solo);
-          const muteBtn = row.querySelector(".ms-btn.mute");
-          const soloBtn = row.querySelector(".ms-btn.solo");
-          if (muteBtn) muteBtn.classList.toggle("active", t.muted);
-          if (soloBtn) soloBtn.classList.toggle("active", t.solo);
-        }
-        audioEngine.updateAllGains();
-      }
-
-      function drawAllWaveforms() {
-        const progress = state.duration > 0 ? state.currentTime / state.duration : 0;
-        for (const t of state.tracks) {
-          const row = $(`trackRow-${t.id}`);
-          if (!row) continue;
-          const canvas = row.querySelector("canvas");
-          if (!canvas) continue;
-          const ctx = canvas.getContext("2d");
-          const w = canvas.width;
-          const h = canvas.height;
-          const midY = h / 2;
-
-          ctx.clearRect(0, 0, w, h);
-          const peaks = t.peaks;
-          const len = peaks.length;
-          const barW = w / len;
-
-          for (let i = 0; i < len; i++) {
-            const p = peaks[i];
-            const barH = Math.max(4, p * (h - 10));
-            const x = i * barW;
-            const played = i / len <= progress;
-            ctx.fillStyle = played ? t.color : `${t.color}44`;
-            ctx.fillRect(x + 1, midY - barH / 2, Math.max(1.5, barW - 2), barH);
-          }
-
-          // Playhead line
-          const px = progress * w;
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(px, 0);
-          ctx.lineTo(px, h);
-          ctx.stroke();
-
-          // VU meter update
-          const vuFill = $(`vuFill-${t.id}`);
-          if (vuFill) {
-            const activeFactor = state.isPlaying && !t.muted ? t.level * t.volume : 0;
-            vuFill.style.height = `${Math.min(100, Math.round(activeFactor * 100))}%`;
-          }
-        }
-      }
-
-      // =========================================================================
-      // 8. SCORE, CHORDS, PIANO ROLL & EXPORTS (MIDI, SVG, TXT, PDF)
-      // =========================================================================
-      function renderChordsGrid() {
-        const chords = getTransposedChords();
-        const { barIndex } = getPlaybackPosition();
-        dom.chordsGrid.innerHTML = "";
-
-        chords.forEach((c, idx) => {
-          const cell = document.createElement("div");
-          cell.className = "chord-cell" + (idx === barIndex ? " current" : "");
-          cell.title = "Cliquer pour aller à cette mesure";
-          const noteLabels = c.notes.map((m) => midiToFrenchNote(m)).join(" ");
-          cell.innerHTML = `
-            <span class="chord-bar-num">Mesure ${c.bar}</span>
-            <span class="chord-name">${escapeHtml(c.name)}</span>
-            <span class="chord-notes">${escapeHtml(noteLabels)}</span>
-          `;
-          cell.addEventListener("click", () => {
-            const targetSec = idx * 4 * (60 / Math.max(40, state.bpm));
-            seekToTime(targetSec);
-          });
-          dom.chordsGrid.appendChild(cell);
-        });
-      }
-
-      function buildScoreSvg() {
-        const chords = getTransposedChords();
-        const melody = getTransposedMelody();
-        const { barIndex } = getPlaybackPosition();
-
-        const width = 1240;
-        const height = 270;
-        const leftMargin = 64;
-        const barWidth = (width - leftMargin - 24) / 16;
-        const staffTop = 78;
-        const lineGap = 11;
-
-        // Diatonic staff positions (E4=bottom line -> MIDI 64)
-        const diatonicSteps = [0, 2, 4, 5, 7, 9, 11];
-        function midiToStaffY(midi) {
-          const octave = Math.floor(midi / 12) - 5;
-          const pc = ((midi % 12) + 12) % 12;
-          let stepIdx = diatonicSteps.indexOf(pc);
-          let accidental = "";
-          if (stepIdx === -1) {
-            accidental = "#";
-            stepIdx = diatonicSteps.indexOf((((pc - 1) % 12) + 12) % 12);
-            if (stepIdx === -1) stepIdx = 0;
-          }
-          const stepFromE4 = octave * 7 + stepIdx;
-          // E4 is line 0 (bottom line at staffTop + 4 * lineGap). Each diatonic step moves up by lineGap / 2.
-          const bottomLineY = staffTop + 4 * lineGap;
-          return { y: bottomLineY - stepFromE4 * (lineGap / 2), accidental };
-        }
-
-        let svg = `<svg id="stemflowScoreSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" style="min-width:860px; display:block;">`;
-        svg += `<rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"/>`;
-        svg += `<text x="16" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">Partition Mélodie &amp; Accords — ${escapeHtml(getKeyLabel())} — ${state.bpm} BPM</text>`;
-
-        // Bar highlights & chord names
-        for (let b = 0; b < 16; b++) {
-          const x0 = leftMargin + b * barWidth;
-          if (b === barIndex) {
-            svg += `<rect x="${x0}" y="42" width="${barWidth}" height="175" fill="rgba(14, 165, 233, 0.14)"/>`;
-          }
-          svg += `<text x="${x0 + 6}" y="58" font-family="sans-serif" font-size="12" font-weight="700" fill="#1e293b">${escapeHtml(chords[b].name)}</text>`;
-          svg += `<line x1="${x0}" y1="${staffTop}" x2="${x0}" y2="${staffTop + 4 * lineGap}" stroke="#334155" stroke-width="1.2"/>`;
-        }
-        svg += `<line x1="${leftMargin + 16 * barWidth}" y1="${staffTop}" x2="${leftMargin + 16 * barWidth}" y2="${staffTop + 4 * lineGap}" stroke="#0f172a" stroke-width="2.2"/>`;
-
-        // 5 staff lines
-        for (let l = 0; l < 5; l++) {
-          const y = staffTop + l * lineGap;
-          svg += `<line x1="16" y1="${y}" x2="${leftMargin + 16 * barWidth}" y2="${y}" stroke="#0f172a" stroke-width="1.1"/>`;
-        }
-
-        // Treble clef symbol
-        svg += `<text x="24" y="${staffTop + 36}" font-family="serif" font-size="38" fill="#0f172a">𝄞</text>`;
-
-        // Melody notes
-        for (const n of melody) {
-          const beatOffset = (n.bar - 1) * 4 + n.beat;
-          const x = leftMargin + (beatOffset / 64) * (16 * barWidth) + 8;
-          const { y, accidental } = midiToStaffY(n.midi);
-          const isCurrent = barIndex + 1 === n.bar;
-          const fillCol = isCurrent ? "#0284c7" : "#0f172a";
-
-          if (accidental) {
-            svg += `<text x="${x - 10}" y="${y + 4}" font-family="sans-serif" font-size="11" font-weight="700" fill="${fillCol}">♯</text>`;
-          }
-          svg += `<ellipse cx="${x}" cy="${y}" rx="5.2" ry="3.8" fill="${fillCol}"/>`;
-          svg += `<line x1="${x + 4.8}" y1="${y}" x2="${x + 4.8}" y2="${y - 24}" stroke="${fillCol}" stroke-width="1.4"/>`;
-          svg += `<text x="${x - 6}" y="${staffTop + 4 * lineGap + 24}" font-family="sans-serif" font-size="9" fill="#475569">${escapeHtml(midiToFrenchNote(n.midi))}</text>`;
-        }
-
-        svg += `</svg>`;
-        return svg;
-      }
-
-      function buildPianoRollSvg() {
-        const melody = getTransposedMelody();
-        const { barIndex } = getPlaybackPosition();
-        const width = 1240;
-        const height = 250;
-        const leftMargin = 54;
-        const plotW = width - leftMargin - 16;
-        const minMidi = 55;
-        const maxMidi = 88;
-        const rowH = (height - 28) / (maxMidi - minMidi + 1);
-
-        let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" style="min-width:860px; display:block;">`;
-        svg += `<rect x="0" y="0" width="${width}" height="${height}" fill="#0b101b"/>`;
-
-        for (let b = 0; b <= 16; b++) {
-          const x = leftMargin + (b / 16) * plotW;
-          svg += `<line x1="${x}" y1="20" x2="${x}" y2="${height - 8}" stroke="#1e293b" stroke-width="${b % 4 === 0 ? 1.5 : 0.8}"/>`;
-          if (b < 16) {
-            svg += `<text x="${x + 4}" y="14" font-family="sans-serif" font-size="10" fill="#94a3b8">M${b + 1}</text>`;
-          }
-        }
-
-        const curX = leftMargin + (barIndex / 16) * plotW;
-        svg += `<rect x="${curX}" y="20" width="${plotW / 16}" height="${height - 28}" fill="rgba(34, 211, 238, 0.1)"/>`;
-
-        for (const n of melody) {
-          const clamped = Math.max(minMidi, Math.min(maxMidi, n.midi));
-          const y = 20 + (maxMidi - clamped) * rowH;
-          const startBeat = (n.bar - 1) * 4 + n.beat;
-          const x = leftMargin + (startBeat / 64) * plotW;
-          const w = Math.max(8, (n.dur / 64) * plotW - 2);
-          svg += `<rect x="${x}" y="${y + 1}" width="${w}" height="${Math.max(4, rowH - 2)}" rx="3" fill="#22d3ee"/>`;
-        }
-
-        svg += `</svg>`;
-        return svg;
-      }
-
-      function renderScoreTab() {
-        dom.scoreKeySummary.textContent = `Tonalité : ${getKeyLabel()}`;
-        renderChordsGrid();
-
-        if (state.scoreViewMode === "notation") {
-          dom.notationContainer.classList.remove("pianoroll-mode");
-          dom.notationContainer.innerHTML = buildScoreSvg();
-          dom.viewNotationBtn.classList.add("btn-primary");
-          dom.viewPianoRollBtn.classList.remove("btn-primary");
-        } else {
-          dom.notationContainer.classList.add("pianoroll-mode");
-          dom.notationContainer.innerHTML = buildPianoRollSvg();
-          dom.viewPianoRollBtn.classList.add("btn-primary");
-          dom.viewNotationBtn.classList.remove("btn-primary");
-        }
-
-        const chords = getTransposedChords();
-        const melody = getTransposedMelody();
-        const lines = [
-          `STEMFLOW — GRILLE D'ACCORDS & MÉLODIE (${getKeyLabel()} | ${state.bpm} BPM | Modèle : ${dom.activeModelBadge.textContent})`,
-          "-------------------------------------------------------------------------------",
-          "ACCORDS (16 MESURES) :",
-          chords.map((c) => `M${String(c.bar).padStart(2, "0")}: ${c.name.padEnd(7, " ")} [${c.notes.map(midiToFrenchNote).join(", ")}]`).join("  |  "),
-          "",
-          "MÉLODIE PRINCIPALE :",
-          melody.map((n) => `M${n.bar}@${n.beat + 1}: ${midiToFrenchNote(n.midi)} (${n.dur}t)`).join(" — ")
-        ];
-        dom.gridSheetPreview.textContent = lines.join("\n");
-      }
-
-      // Standard MIDI File (.mid) generator (Type 0, 480 PPQN)
-      function buildStandardMidiBytes() {
-        const ppq = 480;
-        const bpm = Math.max(40, Math.min(240, state.bpm));
-        const mpqn = Math.round(60000000 / bpm);
-        const chords = getTransposedChords();
-        const melody = getTransposedMelody();
-
-        const events = [];
-        // Tempo meta event at tick 0
-        events.push({
-          tick: 0,
-          bytes: [0xff, 0x51, 0x03, (mpqn >> 16) & 0xff, (mpqn >> 8) & 0xff, mpqn & 0xff]
-        });
-
-        // Chords on channel 0
-        for (const c of chords) {
-          const startTick = (c.bar - 1) * 4 * ppq;
-          const endTick = startTick + 4 * ppq - 10;
-          for (const note of c.notes) {
-            events.push({ tick: startTick, bytes: [0x90, note & 0x7f, 70] });
-            events.push({ tick: endTick, bytes: [0x80, note & 0x7f, 0] });
-          }
-        }
-
-        // Melody on channel 1
-        for (const n of melody) {
-          const startTick = Math.round(((n.bar - 1) * 4 + n.beat) * ppq);
-          const endTick = Math.max(startTick + 20, startTick + Math.round(n.dur * ppq) - 10);
-          events.push({ tick: startTick, bytes: [0x91, n.midi & 0x7f, 96] });
-          events.push({ tick: endTick, bytes: [0x81, n.midi & 0x7f, 0] });
-        }
-
-        events.sort((a, b) => a.tick - b.tick);
-
-        function toVarLen(val) {
-          let v = Math.max(0, Math.floor(val));
-          const buf = [v & 0x7f];
-          while ((v >>= 7) > 0) {
-            buf.unshift((v & 0x7f) | 0x80);
-          }
-          return buf;
-        }
-
-        const trackBytes = [];
-        let lastTick = 0;
-        for (const ev of events) {
-          const delta = Math.max(0, ev.tick - lastTick);
-          lastTick = ev.tick;
-          trackBytes.push(...toVarLen(delta), ...ev.bytes);
-        }
-        // End of track
-        trackBytes.push(0x00, 0xff, 0x2f, 0x00);
-
-        const header = [
-          0x4d, 0x54, 0x68, 0x64, // MThd
-          0x00, 0x00, 0x00, 0x06, // length 6
-          0x00, 0x00,             // format 0
-          0x00, 0x01,             // 1 track
-          (ppq >> 8) & 0xff, ppq & 0xff
-        ];
-
-        const trkLen = trackBytes.length;
-        const trkHeader = [
-          0x4d, 0x54, 0x72, 0x6b, // MTrk
-          (trkLen >> 24) & 0xff,
-          (trkLen >> 16) & 0xff,
-          (trkLen >> 8) & 0xff,
-          trkLen & 0xff
-        ];
-
-        return new Uint8Array([...header, ...trkHeader, ...trackBytes]);
-      }
-
-      function downloadBlob(content, filename, mimeType) {
-        const blob = content instanceof Uint8Array ? new Blob([content], { type: mimeType }) : new Blob([content], { type: mimeType });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
-      // =========================================================================
-      // 9. PLAYBACK, AUDIO IMPORT & LOOP
-      // =========================================================================
-      function startPlayback() {
-        if (state.isPlaying) return;
-        audioEngine.ensureContext();
-        audioEngine.resetStepCursors();
-        state.isPlaying = true;
-        dom.playBtn.textContent = "❚❚";
-        dom.playBtn.classList.add("playing");
-        if (state.hasCustomAudio) {
-          audioEngine.startCustomBufferAt(state.currentTime);
-        }
-      }
-
-      function pausePlayback() {
-        state.isPlaying = false;
-        dom.playBtn.textContent = "▶";
-        dom.playBtn.classList.remove("playing");
-        audioEngine.stopCustomSources();
-        midiManager.sendAllNotesOff();
-      }
-
-      function seekToTime(sec) {
-        state.currentTime = Math.max(0, Math.min(state.duration, sec));
-        audioEngine.resetStepCursors();
-        if (state.isPlaying && state.hasCustomAudio) {
-          audioEngine.startCustomBufferAt(state.currentTime);
-        }
-        updateTransportUI();
-      }
-
-      async function handleAudioFile(file) {
-        if (!file) return;
-        pausePlayback();
-        dom.processProgressWrap.classList.add("active");
-        dom.processProgressFill.style.width = "15%";
-        dom.processProgressText.textContent = `Chargement de ${file.name}...`;
-
-        try {
-          audioEngine.ensureContext();
-          const arrayBuf = await file.arrayBuffer();
-          dom.processProgressFill.style.width = "55%";
-          dom.processProgressText.textContent = `Séparation ${dom.activeModelBadge.textContent}...`;
-
-          const decoded = await audioEngine.ctx.decodeAudioData(arrayBuf);
-          state.customAudioBuffer = decoded;
-          state.hasCustomAudio = true;
-          state.duration = Math.max(4, decoded.duration);
-          state.currentTime = 0;
-          state.sourceName = `Fichier : ${file.name}`;
-          dom.sourceTrackTitle.textContent = state.sourceName;
-
-          // Extract real peaks from decoded buffer
-          const chData = decoded.getChannelData(0);
-          const peakCount = 180;
-          const blockSize = Math.max(1, Math.floor(chData.length / peakCount));
-          state.tracks.forEach((t, idx) => {
-            const pArr = new Float32Array(peakCount);
-            for (let i = 0; i < peakCount; i++) {
-              let maxVal = 0;
-              const start = i * blockSize;
-              const end = Math.min(chData.length, start + blockSize);
-              for (let j = start; j < end; j++) {
-                const abs = Math.abs(chData[j]);
-                if (abs > maxVal) maxVal = abs;
-              }
-              const mod = 0.72 + 0.28 * Math.sin(i * 0.4 + idx);
-              pArr[i] = Math.min(1, Math.max(0.08, maxVal * mod));
-            }
-            t.peaks = pArr;
-          });
-
-          dom.processProgressFill.style.width = "100%";
-          dom.processProgressText.textContent = "Séparation 6 pistes terminée";
-          drawAllWaveforms();
-          updateTransportUI();
-          showToast(`6 pistes générées pour ${file.name}`);
-        } catch (err) {
-          showToast("Impossible de décoder ce fichier audio");
-          dom.processProgressText.textContent = "Erreur de décodage audio";
-        } finally {
-          setTimeout(() => {
-            dom.processProgressWrap.classList.remove("active");
-            dom.processProgressFill.style.width = "0%";
-          }, 1200);
-        }
-      }
-
-      function restoreDemoTrack() {
-        pausePlayback();
-        state.hasCustomAudio = false;
-        state.customAudioBuffer = null;
-        state.bpm = 120;
-        dom.bpmInput.value = "120";
-        state.duration = 16 * 4 * (60 / state.bpm);
-        state.currentTime = 0;
-        state.sourceName = "Démo intégrée : « Neon Horizon (120 BPM) »";
-        dom.sourceTrackTitle.textContent = state.sourceName;
-        state.tracks.forEach((t, idx) => {
-          t.peaks = generatePeaks(idx);
-        });
-        drawAllWaveforms();
-        updateTransportUI();
-        showToast("Démo intégrée restaurée");
-      }
-
-      function updateTransportUI() {
-        const pct = state.duration > 0 ? Math.min(100, Math.max(0, (state.currentTime / state.duration) * 100)) : 0;
-        dom.scrubberFill.style.width = `${pct}%`;
-        dom.timeReadout.textContent = `${formatTime(state.currentTime)} / ${formatTime(state.duration)}`;
-
-        const { barIndex, beatDisplay, totalBeats } = getPlaybackPosition();
-        const chords = getTransposedChords();
-        const curChord = chords[barIndex] || chords[0];
-        const activeMel = getActiveMelodyNoteAtBeat(totalBeats);
-
-        dom.currentBarDisplay.textContent = `${barIndex + 1} / 16`;
-        dom.currentBeatDisplay.textContent = `${beatDisplay}`;
-        dom.liveChordDisplay.textContent = curChord.name;
-        dom.liveNoteDisplay.textContent = activeMel ? midiToFrenchNote(activeMel.midi) : "—";
-        dom.keyLabelDisplay.textContent = getKeyLabel();
-      }
-
-      let lastFrameTime = performance.now();
-      function animationLoop(now) {
-        const dt = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
-        lastFrameTime = now;
-
-        if (state.isPlaying) {
-          audioEngine.stepTick(dt);
-        }
-
-        updateTransportUI();
-        drawAllWaveforms();
-
-        if (state.activeTab === "score") {
-          renderScoreTab();
-        }
-
-        requestAnimationFrame(animationLoop);
-      }
-
-      // =========================================================================
-      // 10. EVENT LISTENERS & INITIALIZATION
-      // =========================================================================
-      function bindEvents() {
-        // Drawers
-        dom.toggleModelBtn.addEventListener("click", () => {
-          dom.modelDrawer.classList.toggle("open");
-          dom.korgDrawer.classList.remove("open");
-        });
-        dom.closeModelBtn.addEventListener("click", () => dom.modelDrawer.classList.remove("open"));
-
-        dom.toggleKorgBtn.addEventListener("click", () => {
-          dom.korgDrawer.classList.toggle("open");
-          dom.modelDrawer.classList.remove("open");
-        });
-        dom.closeKorgBtn.addEventListener("click", () => dom.korgDrawer.classList.remove("open"));
-
-        // Model selection
-        dom.modelSelect.addEventListener("change", () => {
-          state.model = dom.modelSelect.value;
-          const labelMap = {
-            "bs-roformer+htdemucs-6s": "BS-RoFormer + HTDemucs 6S",
-            "bs-roformer-sw": "BS-RoFormer SW",
-            "htdemucs-6s": "HTDemucs 6 Stems",
-            "mel-band-roformer": "Mel-Band RoFormer"
-          };
-          dom.activeModelBadge.textContent = labelMap[state.model] || state.model;
-          renderScoreTab();
-          showToast(`Modèle actif : ${dom.activeModelBadge.textContent}`);
-        });
-
-        dom.inferenceUrlInput.addEventListener("input", () => {
-          state.inferenceUrl = dom.inferenceUrlInput.value.trim();
-          dom.inferenceStatusText.textContent = state.inferenceUrl
-            ? `Endpoint configuré : ${state.inferenceUrl}`
-            : "Mode local navigateur actif";
-        });
-
-        dom.testInferenceBtn.addEventListener("click", async () => {
-          if (!state.inferenceUrl) {
-            showToast("Entrez d'abord une URL d'endpoint");
-            return;
-          }
-          try {
-            const res = await fetch(state.inferenceUrl, { method: "GET" });
-            showToast(`Réponse endpoint : HTTP ${res.status}`);
-          } catch (_) {
-            showToast("Endpoint inaccessible (CORS ou serveur hors ligne)");
-          }
-        });
-
-        // KORG MIDI controls
-        dom.refreshUsbMidiBtn.addEventListener("click", () => midiManager.initUsbMidi());
-        dom.connectBleMidiBtn.addEventListener("click", () => midiManager.connectBluetoothMidi());
-
-        dom.midiOutputSelect.addEventListener("change", () => {
-          state.midi.selectedOutputId = dom.midiOutputSelect.value;
-          midiManager.updatePillState();
-        });
-        dom.midiInputSelect.addEventListener("change", () => {
-          state.midi.selectedInputId = dom.midiInputSelect.value;
-          midiManager.updatePillState();
-        });
-        dom.midiRouteSelect.addEventListener("change", () => {
-          state.midi.route = dom.midiRouteSelect.value;
-          logMidi(`Routage MIDI : ${dom.midiRouteSelect.options[dom.midiRouteSelect.selectedIndex].text}`);
-        });
-        dom.midiChannelInput.addEventListener("change", () => {
-          const ch = Math.max(1, Math.min(16, parseInt(dom.midiChannelInput.value, 10) || 6));
-          dom.midiChannelInput.value = String(ch);
-          state.midi.synthChannel = ch;
-        });
-        dom.korgOnlyModeCheck.addEventListener("change", () => {
-          state.midi.korgOnlyMode = dom.korgOnlyModeCheck.checked;
-          audioEngine.updateAllGains();
-          logMidi(state.midi.korgOnlyMode ? "Mode KORG uniquement activé (Synthé interne coupé)." : "Mode KORG uniquement désactivé.");
-        });
-        dom.sendPcBtn.addEventListener("click", () => {
-          midiManager.sendProgramChange(dom.programChangeSelect.value, state.midi.synthChannel);
-        });
-        dom.testNoteBtn.addEventListener("click", () => {
-          audioEngine.playPreviewNote(60, 260);
-          midiManager.sendNotePulse(60, 96, 260, state.midi.synthChannel);
-          logMidi("Note test C4 (MIDI 60) envoyée.");
-        });
-        dom.midiPanicBtn.addEventListener("click", () => midiManager.sendAllNotesOff());
-
-        // Transport
-        dom.playBtn.addEventListener("click", () => {
-          if (state.isPlaying) pausePlayback();
-          else startPlayback();
-        });
-        dom.stopBtn.addEventListener("click", () => {
-          pausePlayback();
-          seekToTime(0);
-        });
-        dom.loopBtn.addEventListener("click", () => {
-          state.loopEnabled = !state.loopEnabled;
-          dom.loopBtn.classList.toggle("btn-active", state.loopEnabled);
-          if (state.hasCustomAudio && state.isPlaying) {
-            audioEngine.startCustomBufferAt(state.currentTime);
-          }
-        });
-        dom.metroBtn.addEventListener("click", () => {
-          state.metronomeEnabled = !state.metronomeEnabled;
-          dom.metroBtn.classList.toggle("btn-active", state.metronomeEnabled);
-          audioEngine.ensureContext();
-        });
-
-        dom.scrubber.addEventListener("click", (e) => {
-          const rect = dom.scrubber.getBoundingClientRect();
-          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          seekToTime(ratio * state.duration);
-        });
-
-        dom.bpmInput.addEventListener("change", () => {
-          const bpm = Math.max(50, Math.min(210, parseInt(dom.bpmInput.value, 10) || 120));
-          dom.bpmInput.value = String(bpm);
-          state.bpm = bpm;
-          if (!state.hasCustomAudio) {
-            state.duration = 16 * 4 * (60 / state.bpm);
-          }
-          audioEngine.resetStepCursors();
-          updateTransportUI();
-          renderScoreTab();
-        });
-
-        dom.transposeInput.addEventListener("change", () => {
-          const tr = Math.max(-12, Math.min(12, parseInt(dom.transposeInput.value, 10) || 0));
-          dom.transposeInput.value = String(tr);
-          state.transpose = tr;
-          audioEngine.resetStepCursors();
-          updateTransportUI();
-          renderScoreTab();
-        });
-
-        // Tabs
-        dom.tabMixerBtn.addEventListener("click", () => {
-          state.activeTab = "mixer";
-          dom.tabMixerBtn.classList.add("active");
-          dom.tabScoreBtn.classList.remove("active");
-          dom.mixerPanel.classList.add("active");
-          dom.scorePanel.classList.remove("active");
-        });
-
-        dom.tabScoreBtn.addEventListener("click", () => {
-          state.activeTab = "score";
-          dom.tabScoreBtn.classList.add("active");
-          dom.tabMixerBtn.classList.remove("active");
-          dom.scorePanel.classList.add("active");
-          dom.mixerPanel.classList.remove("active");
-          renderScoreTab();
-        });
-
-        // Audio File Import & Drag-and-Drop
-        dom.chooseFileBtn.addEventListener("click", () => dom.audioFileInput.click());
-        dom.audioFileInput.addEventListener("change", (e) => {
-          if (e.target.files && e.target.files[0]) {
-            handleAudioFile(e.target.files[0]);
-            e.target.value = "";
-          }
-        });
-        dom.loadDemoBtn.addEventListener("click", restoreDemoTrack);
-
-        ["dragenter", "dragover"].forEach((evtName) => {
-          dom.dropzone.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            dom.dropzone.classList.add("dragover");
-          });
-        });
-        ["dragleave", "drop"].forEach((evtName) => {
-          dom.dropzone.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            dom.dropzone.classList.remove("dragover");
-          });
-        });
-        dom.dropzone.addEventListener("drop", (e) => {
-          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-          if (f) handleAudioFile(f);
-        });
-
-        // Score View & Exports
-        dom.viewNotationBtn.addEventListener("click", () => {
-          state.scoreViewMode = "notation";
-          renderScoreTab();
-        });
-        dom.viewPianoRollBtn.addEventListener("click", () => {
-          state.scoreViewMode = "pianoroll";
-          renderScoreTab();
-        });
-
-        dom.exportMidiBtn.addEventListener("click", () => {
-          const bytes = buildStandardMidiBytes();
-          downloadBlob(bytes, "stemflow-partition.mid", "audio/midi");
-          showToast("Export MIDI (.mid) téléchargé");
-        });
-
-        dom.exportSvgBtn.addEventListener("click", () => {
-          const svgContent = state.scoreViewMode === "notation" ? buildScoreSvg() : buildPianoRollSvg();
-          downloadBlob(svgContent, "stemflow-partition.svg", "image/svg+xml;charset=utf-8");
-          showToast("Export SVG téléchargé");
-        });
-
-        dom.exportTxtBtn.addEventListener("click", () => {
-          renderScoreTab();
-          downloadBlob(dom.gridSheetPreview.textContent, "stemflow-grille-accords.txt", "text/plain;charset=utf-8");
-          showToast("Grille d'accords (.txt) téléchargée");
-        });
-
-        dom.exportPdfBtn.addEventListener("click", () => {
-          state.activeTab = "score";
-          dom.scorePanel.classList.add("print-target");
-          window.print();
-          setTimeout(() => dom.scorePanel.classList.remove("print-target"), 400);
-        });
-
-        // Keyboard shortcut: Space for Play/Pause
-        window.addEventListener("keydown", (e) => {
-          const tag = document.activeElement && document.activeElement.tagName;
-          if (e.code === "Space" && tag !== "INPUT" && tag !== "SELECT") {
-            e.preventDefault();
-            if (state.isPlaying) pausePlayback();
-            else startPlayback();
-          }
-        });
-      }
-
-      // Boot
-      dom.loopBtn.classList.toggle("btn-active", state.loopEnabled);
-      renderMixerTracks();
-      renderScoreTab();
-      updateTransportUI();
-      bindEvents();
-      midiManager.initUsbMidi();
-      requestAnimationFrame(animationLoop);
-    })();
-  </script>
-</body>
-</html>
