@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StemFlow — Lecture Web Audio 6 Pistes, Glisser-Déposer &amp; Split</title>
+  <title>StemFlow — Lecture Web Audio 6 Pistes, Glisser-Déposer &amp; Partition</title>
   <style>
     :root {
       --bg-app: #080b12;
@@ -38,7 +38,7 @@
       line-height: 1.45;
     }
 
-    button, input { font-family: inherit; color: inherit; }
+    button, input, select { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: 1px solid transparent; background: transparent; transition: all 0.14s ease; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -152,6 +152,19 @@
 
     .workspace { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
     .tabs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border-soft); padding-bottom: 12px; }
+    .tabs-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 600;
+      color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border-soft);
+    }
+    .tab-btn.active {
+      color: #f8fafc;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.2));
+      border-color: rgba(34, 211, 238, 0.5);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     .mixer-actions-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .progress-wrap { display: none; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--cyan); }
@@ -191,6 +204,27 @@
       width: 100%; height: 0%;
       background: linear-gradient(to top, var(--emerald), var(--cyan), var(--violet));
       transition: height 0.06s linear;
+    }
+
+    /* Partition (Clé de Sol & Clé de Fa) */
+    .score-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .score-select {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 6px 10px; font-size: 0.82rem; font-weight: 600;
+    }
+    .score-sheet-wrap {
+      background: #0b101b; border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 16px; overflow-x: auto;
+    }
+    .score-svg {
+      display: block; min-width: 980px; width: 100%; height: auto;
+    }
+    .score-legend {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px;
+      font-size: 0.76rem; color: var(--text-muted);
     }
 
     .toast {
@@ -306,7 +340,10 @@
 
     <main class="workspace">
       <div class="tabs-bar">
-        <strong>Mixeur 6 Pistes</strong>
+        <div class="tabs-nav">
+          <button type="button" class="tab-btn active" data-tab="mixer">Mixeur 6 Pistes</button>
+          <button type="button" class="tab-btn" data-tab="score">Partition (Clé de Sol &amp; Clé de Fa)</button>
+        </div>
         <div class="mixer-actions-right">
           <div class="progress-wrap" id="processProgressWrap">
             <span id="processProgressText">Split en cours...</span>
@@ -316,7 +353,35 @@
         </div>
       </div>
 
-      <div class="tracks-list" id="tracksList"></div>
+      <section class="tab-panel active" id="panel-mixer">
+        <div class="tracks-list" id="tracksList"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-score">
+        <div class="score-toolbar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong>Portée double (Clé de Sol &amp; Clé de Fa)</strong>
+            <select id="scoreTrackSelect" class="score-select" aria-label="Piste affichée sur la partition">
+              <option value="all">Toutes les pistes (Sol + Fa)</option>
+              <option value="vocals">Voix (Clé de Sol)</option>
+              <option value="piano">Piano (Clé de Sol + Clé de Fa)</option>
+              <option value="guitar">Guitare (Clé de Sol)</option>
+              <option value="synth">Synthé (Clé de Sol)</option>
+              <option value="bass">Basse (Clé de Fa)</option>
+              <option value="drums">Batterie (Clé de Fa)</option>
+            </select>
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-muted);" id="scoreInfoLabel">Les notes sont placées directement à l'intérieur des portées Clé de Sol et Clé de Fa</span>
+        </div>
+        <div class="score-sheet-wrap">
+          <svg id="scoreSvg" class="score-svg" viewBox="0 0 1120 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partition double portée Clé de Sol et Clé de Fa"></svg>
+        </div>
+        <div class="score-legend">
+          <span><strong style="color:#22d3ee;">●</strong> Clé de Sol (notes médiums &amp; aiguës : Voix, Guitare, Piano main droite, Synthé)</span>
+          <span><strong style="color:#34d399;">●</strong> Clé de Fa (notes graves : Basse, Piano main gauche, Batterie)</span>
+          <span><strong style="color:#fbbf24;">│</strong> Curseur synchronisé avec la lecture</span>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -348,6 +413,9 @@
         splitTimer: null,
         hasLocalAudio: false,
         localAudioBuffer: null,
+        activeTab: "mixer",
+        scoreTrack: "all",
+        scoreNotes: [],
         youtube: { videoId: "", isMusic: false, title: "", ready: false, player: null },
         tracks: TRACK_DEFS.map((t) => ({
           ...t,
@@ -393,6 +461,8 @@
         processProgressText: $("processProgressText"),
         processProgressFill: $("processProgressFill"),
         tracksList: $("tracksList"),
+        scoreSvg: $("scoreSvg"),
+        scoreTrackSelect: $("scoreTrackSelect"),
         toast: $("toast")
       };
 
@@ -410,6 +480,156 @@
       function formatTime(sec) {
         const s = Math.max(0, sec);
         return `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+      }
+
+      // =========================================================================
+      // GÉNÉRATION & RENDU DE LA PARTITION (CLÉ DE SOL & CLÉ DE FA)
+      // Les notes sont positionnées STRICTEMENT DANS les lignes/interlignes des clés
+      // =========================================================================
+      const SCORE_LAYOUT = {
+        leftMargin: 108,
+        rightMargin: 1090,
+        trebleTopY: 56,     // 5 lignes: 56, 68, 80, 92, 104 (spacing = 12px)
+        bassTopY: 184,      // 5 lignes: 184, 196, 208, 220, 232 (spacing = 12px)
+        lineGap: 12
+      };
+
+      // Pos 0 = ligne du haut, 4 = ligne du bas (pas de 0.5 = interligne)
+      // Toutes les notes restent entre 0.0 et 4.0 (strictement à l'intérieur de la portée)
+      function buildScoreNotes() {
+        const notes = [];
+        const trebleScaleSteps = [4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.0];
+        const bassScaleSteps = [4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.0];
+        const stepsCount = 16;
+
+        for (let i = 0; i < stepsCount; i++) {
+          const tRatio = (i + 0.5) / stepsCount;
+          const timeSec = tRatio * state.duration;
+          const peakIdx = Math.min(179, Math.floor(tRatio * 180));
+
+          const vAmp = state.tracks[0].peaks[peakIdx] || 0.4;
+          const dAmp = state.tracks[1].peaks[peakIdx] || 0.4;
+          const bAmp = state.tracks[2].peaks[peakIdx] || 0.4;
+          const gAmp = state.tracks[3].peaks[peakIdx] || 0.4;
+          const pAmp = state.tracks[4].peaks[peakIdx] || 0.4;
+          const sAmp = state.tracks[5].peaks[peakIdx] || 0.4;
+
+          notes.push({
+            trackId: "vocals", clef: "treble", timeSec, tRatio,
+            step: trebleScaleSteps[Math.min(8, Math.floor(vAmp * 8.9))],
+            color: "#22d3ee"
+          });
+          if (i % 2 === 0) {
+            notes.push({
+              trackId: "guitar", clef: "treble", timeSec, tRatio,
+              step: trebleScaleSteps[Math.min(8, Math.floor(gAmp * 8.9))],
+              color: "#fbbf24"
+            });
+          }
+          notes.push({
+            trackId: "piano", clef: "treble", timeSec, tRatio,
+            step: trebleScaleSteps[Math.min(8, Math.floor(pAmp * 8.9))],
+            color: "#60a5fa"
+          });
+          if (i % 4 === 0) {
+            notes.push({
+              trackId: "synth", clef: "treble", timeSec, tRatio,
+              step: trebleScaleSteps[Math.min(8, Math.floor(sAmp * 8.9))],
+              color: "#a855f7"
+            });
+          }
+
+          notes.push({
+            trackId: "bass", clef: "bass", timeSec, tRatio,
+            step: bassScaleSteps[Math.min(8, Math.floor(bAmp * 8.9))],
+            color: "#34d399"
+          });
+          if (i % 2 === 1) {
+            notes.push({
+              trackId: "piano", clef: "bass", timeSec, tRatio,
+              step: bassScaleSteps[Math.min(8, Math.floor((pAmp * 0.7) * 8.9))],
+              color: "#60a5fa"
+            });
+          }
+          if (i % 2 === 0) {
+            notes.push({
+              trackId: "drums", clef: "bass", timeSec, tRatio,
+              step: bassScaleSteps[Math.min(8, Math.floor((dAmp * 0.5) * 8.9))],
+              color: "#fb7185"
+            });
+          }
+        }
+        state.scoreNotes = notes;
+      }
+
+      function renderScoreSvg() {
+        const svg = dom.scoreSvg;
+        if (!svg) return;
+        const { leftMargin, rightMargin, trebleTopY, bassTopY, lineGap } = SCORE_LAYOUT;
+        const staffW = rightMargin - leftMargin;
+        const selected = state.scoreTrack;
+
+        let out = [];
+
+        // Accolade de liaison double portée
+        out.push(`<rect x="26" y="${trebleTopY}" width="4" height="${(bassTopY + lineGap * 4) - trebleTopY}" rx="2" fill="#475569"/>`);
+
+        // 5 lignes Clé de Sol
+        for (let l = 0; l < 5; l++) {
+          const y = trebleTopY + l * lineGap;
+          out.push(`<line x1="28" y1="${y}" x2="${rightMargin}" y2="${y}" stroke="#334155" stroke-width="1.3"/>`);
+        }
+        // 5 lignes Clé de Fa
+        for (let l = 0; l < 5; l++) {
+          const y = bassTopY + l * lineGap;
+          out.push(`<line x1="28" y1="${y}" x2="${rightMargin}" y2="${y}" stroke="#334155" stroke-width="1.3"/>`);
+        }
+
+        // Barres de mesures (4 mesures)
+        for (let m = 0; m <= 4; m++) {
+          const x = leftMargin + (m / 4) * staffW;
+          out.push(`<line x1="${x}" y1="${trebleTopY}" x2="${x}" y2="${trebleTopY + lineGap * 4}" stroke="#475569" stroke-width="${m === 4 ? 2.5 : 1.3}"/>`);
+          out.push(`<line x1="${x}" y1="${bassTopY}" x2="${x}" y2="${bassTopY + lineGap * 4}" stroke="#475569" stroke-width="${m === 4 ? 2.5 : 1.3}"/>`);
+        }
+
+        // Clé de Sol et Clé de Fa (alignées DANS la portée)
+        out.push(`<text x="44" y="${trebleTopY + 41}" fill="#e2e8f0" font-size="64" font-family="serif">𝄞</text>`);
+        out.push(`<text x="44" y="${bassTopY + 37}" fill="#e2e8f0" font-size="48" font-family="serif">𝄢</text>`);
+
+        // Notes filtrées selon la piste choisie, placées DIRECTEMENT dans les lignes/interlignes
+        const visibleNotes = state.scoreNotes.filter((n) => selected === "all" || n.trackId === selected);
+        visibleNotes.forEach((n) => {
+          const x = leftMargin + 20 + n.tRatio * (staffW - 40);
+          const baseTopY = n.clef === "treble" ? trebleTopY : bassTopY;
+          const y = baseTopY + n.step * lineGap;
+          const stemUp = n.step >= 2.0;
+          const stemX = stemUp ? x + 5.5 : x - 5.5;
+          const stemY2 = stemUp ? y - 24 : y + 24;
+
+          out.push(`<line x1="${stemX}" y1="${y}" x2="${stemX}" y2="${stemY2}" stroke="${n.color}" stroke-width="1.6" opacity="0.9"/>`);
+          out.push(`<ellipse cx="${x}" cy="${y}" rx="6.2" ry="4.6" transform="rotate(-18 ${x} ${y})" fill="${n.color}" stroke="#0b101b" stroke-width="0.9"/>`);
+        });
+
+        // Curseur de lecture synchronisé
+        const progress = state.duration > 0 ? Math.max(0, Math.min(1, state.currentTime / state.duration)) : 0;
+        const playX = leftMargin + 20 + progress * (staffW - 40);
+        out.push(`<line id="scorePlayhead" x1="${playX}" y1="${trebleTopY - 12}" x2="${playX}" y2="${bassTopY + lineGap * 4 + 12}" stroke="#fbbf24" stroke-width="2" opacity="0.9"/>`);
+
+        // Repères discret sous la portée de Fa
+        out.push(`<text x="${leftMargin}" y="276" fill="#94a3b8" font-size="11" font-family="sans-serif">Clé de Sol (en haut) • Clé de Fa (en bas)</text>`);
+
+        svg.innerHTML = out.join("");
+      }
+
+      function updateScorePlayhead() {
+        const line = document.getElementById("scorePlayhead");
+        if (!line) return;
+        const { leftMargin, rightMargin } = SCORE_LAYOUT;
+        const staffW = rightMargin - leftMargin;
+        const progress = state.duration > 0 ? Math.max(0, Math.min(1, state.currentTime / state.duration)) : 0;
+        const playX = leftMargin + 20 + progress * (staffW - 40);
+        line.setAttribute("x1", String(playX));
+        line.setAttribute("x2", String(playX));
       }
 
       const stemAudio = {
@@ -625,6 +845,8 @@
           }
 
           if (runId === state.splitRunId) {
+            buildScoreNotes();
+            renderScoreSvg();
             setSplitUiState(false, "Split prêt", 0);
             showToast("Split terminé — cliquez sur Lecture pour écouter les 6 pistes");
           }
@@ -834,6 +1056,7 @@
         }
         if (state.youtube.videoId) ytManager.seek(state.currentTime);
         updateTransport();
+        updateScorePlayhead();
       }
 
       function renderMixerTracks() {
@@ -940,8 +1163,33 @@
         stemAudio.updateMeters();
         updateTransport();
         drawWaveforms();
+        if (state.activeTab === "score") updateScorePlayhead();
         requestAnimationFrame(frame);
       }
+
+      // Onglets Mixeur / Partition
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          state.activeTab = tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+          if (tab === "score") renderScoreSvg();
+        });
+      });
+
+      dom.scoreTrackSelect.addEventListener("change", () => {
+        state.scoreTrack = dom.scoreTrackSelect.value;
+        renderScoreSvg();
+      });
+
+      dom.scoreSvg.addEventListener("click", (e) => {
+        const rect = dom.scoreSvg.getBoundingClientRect();
+        const xInViewBox = ((e.clientX - rect.left) / rect.width) * 1120;
+        const { leftMargin, rightMargin } = SCORE_LAYOUT;
+        const ratio = Math.max(0, Math.min(1, (xInViewBox - leftMargin) / (rightMargin - leftMargin)));
+        seekTo(ratio * state.duration);
+      });
 
       setupDragAndDrop();
 
@@ -999,6 +1247,8 @@
 
       updateLoopUI();
       renderMixerTracks();
+      buildScoreNotes();
+      renderScoreSvg();
       updateTransport();
       requestAnimationFrame(frame);
     })();
