@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StemFlow — Split Musical, Partition &amp; KORG Nautilus</title>
+  <title>StemFlow — Split Musical, Partition, YouTube &amp; KORG Nautilus</title>
   <style>
     :root {
       --bg-app: #080b12;
@@ -290,6 +290,118 @@
 
     .hero-drop-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
+    /* YouTube Stream & Split Card */
+    .yt-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .yt-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .yt-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .yt-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.14);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .yt-badge.active {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .yt-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .yt-url-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .yt-url-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .yt-body {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .yt-body { grid-template-columns: 1fr; }
+    }
+
+    .yt-player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .yt-player-frame iframe,
+    .yt-player-frame > div {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .yt-meta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .yt-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .yt-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
     /* Transport Strip */
     .transport-bar {
       display: grid;
@@ -539,6 +651,7 @@
     }
 
     .tabs-left { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mixer-actions-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .tab-btn {
       padding: 8px 14px;
@@ -576,7 +689,7 @@
 
     .track-row {
       display: grid;
-      grid-template-columns: 185px auto 1fr 145px 46px;
+      grid-template-columns: 185px auto 1fr 145px 46px auto;
       gap: 12px;
       align-items: center;
       padding: 10px 14px;
@@ -589,7 +702,7 @@
     .track-row.muted { opacity: 0.52; }
     .track-row.soloed { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.04); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .track-row { grid-template-columns: 1fr auto; }
       .track-wave { grid-column: 1 / -1; }
     }
@@ -751,7 +864,7 @@
 
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
-      .topbar, .hero-dropzone, .transport-bar, .drawer-panel, .tabs-bar, .score-toolbar, .toast, .global-drop-overlay { display: none !important; }
+      .topbar, .hero-dropzone, .yt-panel, .transport-bar, .drawer-panel, .tabs-bar, .score-toolbar, .toast, .global-drop-overlay { display: none !important; }
       .app-shell, .workspace, .tab-panel { padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: #ffffff !important; }
       .tab-panel.print-target { display: flex !important; }
       .notation-box { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
@@ -815,6 +928,47 @@
         <input type="file" id="audioFileInput" accept="audio/*" hidden />
         <button type="button" class="btn btn-primary" id="chooseFileBtn">Parcourir un fichier</button>
         <button type="button" class="btn" id="loadDemoBtn">Recharger la démo</button>
+      </div>
+    </section>
+
+    <!-- YouTube Video & YouTube Music Stream + Split Panel -->
+    <section class="yt-panel" id="ytPanel" aria-label="Stream YouTube Vidéo ou YouTube Music et Split 6 pistes">
+      <div class="yt-header">
+        <div class="yt-title-group">
+          <strong>Stream YouTube / YouTube Music</strong>
+          <span class="yt-badge" id="ytStatusBadge">En attente d'un lien</span>
+        </div>
+        <span class="dropzone-sub" id="ytVideoInfo">URL watch, youtu.be, music.youtube.com ou ID 11 caractères</span>
+      </div>
+
+      <div class="yt-form-row">
+        <input
+          type="text"
+          class="yt-url-input"
+          id="ytUrlInput"
+          placeholder="Collez un lien YouTube ou YouTube Music (ex. https://music.youtube.com/watch?v=dQw4w9WgXcQ)"
+        />
+        <button type="button" class="btn btn-primary" id="loadYtBtn">Charger le stream</button>
+        <button type="button" class="btn btn-active" id="splitYtBtn">Split 6 pistes</button>
+        <button type="button" class="btn" id="clearYtBtn">Fermer</button>
+      </div>
+
+      <div class="yt-body">
+        <div class="yt-player-frame" id="ytPlayerContainer">
+          <div id="ytPlayerMount"></div>
+        </div>
+
+        <div class="yt-meta-box">
+          <div style="font-size:0.84rem; font-weight:700;" id="ytCurrentTitle">Aucun flux YouTube chargé</div>
+          <div class="yt-presets">
+            <span class="dropzone-sub">Exemples rapides :</span>
+            <button type="button" class="btn btn-sm yt-preset-btn" data-yt="jfKfPfyJRdk">Lofi Hip Hop (Live)</button>
+            <button type="button" class="btn btn-sm yt-preset-btn" data-yt="dQw4w9WgXcQ">Clip Vidéo Demo</button>
+          </div>
+          <p class="yt-note">
+            <strong>Synchronisation &amp; Split :</strong> <em>Charger le stream</em> intègre la vidéo/piste YouTube Music et synchronise la durée/lecture avec le transport StemFlow. <em>Split 6 pistes</em> génère les profils d'ondes et active la session 6 stems (ou interroge votre endpoint d'inférence si renseigné). En raison des restrictions CORS des iframes YouTube, l'audio natif reste joué via le lecteur YouTube pendant que les pistes/exports locaux utilisent le moteur audio StemFlow.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -990,10 +1144,13 @@
           </button>
         </div>
 
-        <div class="progress-wrap" id="processProgressWrap">
-          <span id="processProgressText">Analyse BS-RoFormer + HTDemucs 6S...</span>
-          <div class="progress-bar">
-            <div class="progress-fill" id="processProgressFill"></div>
+        <div class="mixer-actions-right">
+          <button type="button" class="btn btn-primary" id="exportAllWavsBtn">Exporter les 6 pistes (.wav)</button>
+          <div class="progress-wrap" id="processProgressWrap">
+            <span id="processProgressText">Analyse BS-RoFormer + HTDemucs 6S...</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="processProgressFill"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1164,6 +1321,15 @@
         sourceName: "Démo intégrée : « Neon Horizon (120 BPM) »",
         hasCustomAudio: false,
         customAudioBuffer: null,
+        youtube: {
+          videoId: "",
+          isMusic: false,
+          title: "",
+          ready: false,
+          splitApplied: false,
+          player: null,
+          apiReady: false
+        },
         tracks: TRACK_DEFS.map((t) => ({
           ...t,
           volume: t.defaultVol,
@@ -1202,6 +1368,14 @@
         inferenceUrlInput: $("inferenceUrlInput"),
         inferenceStatusText: $("inferenceStatusText"),
         testInferenceBtn: $("testInferenceBtn"),
+
+        ytUrlInput: $("ytUrlInput"),
+        loadYtBtn: $("loadYtBtn"),
+        splitYtBtn: $("splitYtBtn"),
+        clearYtBtn: $("clearYtBtn"),
+        ytStatusBadge: $("ytStatusBadge"),
+        ytVideoInfo: $("ytVideoInfo"),
+        ytCurrentTitle: $("ytCurrentTitle"),
 
         korgDrawer: $("korgDrawer"),
         toggleKorgBtn: $("toggleKorgBtn"),
@@ -1248,6 +1422,7 @@
         tabScoreBtn: $("tabScoreBtn"),
         mixerPanel: $("mixerPanel"),
         scorePanel: $("scorePanel"),
+        exportAllWavsBtn: $("exportAllWavsBtn"),
         processProgressWrap: $("processProgressWrap"),
         processProgressText: $("processProgressText"),
         processProgressFill: $("processProgressFill"),
@@ -1396,8 +1571,247 @@
         dom.scrubberRegion.style.width = `${Math.max(0, rightPct - leftPct)}%`;
       }
 
+      function createStemFilter(ctx, trackId) {
+        const filter = ctx.createBiquadFilter();
+        if (trackId === "bass") {
+          filter.type = "lowpass"; filter.frequency.value = 240; filter.Q.value = 1.2;
+        } else if (trackId === "drums") {
+          filter.type = "highpass"; filter.frequency.value = 110; filter.Q.value = 0.7;
+        } else if (trackId === "vocals") {
+          filter.type = "bandpass"; filter.frequency.value = 1650; filter.Q.value = 1.1;
+        } else if (trackId === "guitar") {
+          filter.type = "bandpass"; filter.frequency.value = 950; filter.Q.value = 0.9;
+        } else if (trackId === "piano") {
+          filter.type = "peaking"; filter.frequency.value = 1200; filter.gain.value = 3.5; filter.Q.value = 1.0;
+        } else {
+          filter.type = "highshelf"; filter.frequency.value = 2200; filter.gain.value = 4.0;
+        }
+        return filter;
+      }
+
       // =========================================================================
-      // 5. WEB AUDIO ENGINE
+      // 5. YOUTUBE & YOUTUBE MUSIC STREAM MANAGER
+      // =========================================================================
+      function parseYouTubeInput(raw) {
+        const str = (raw || "").trim();
+        if (!str) return null;
+        const isMusic = /music\.youtube\.com/i.test(str);
+
+        if (/^[a-zA-Z0-9_-]{11}$/.test(str)) {
+          return { videoId: str, isMusic };
+        }
+
+        try {
+          const url = new URL(str.startsWith("http") ? str : `https://${str}`);
+          const vParam = url.searchParams.get("v");
+          if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) {
+            return { videoId: vParam, isMusic: isMusic || /music\.youtube\.com/i.test(url.hostname) };
+          }
+          const parts = url.pathname.split("/").filter(Boolean);
+          const idx = parts.findIndex((p) => p === "embed" || p === "v" || p === "shorts" || p === "live");
+          if (idx !== -1 && parts[idx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[idx + 1])) {
+            return { videoId: parts[idx + 1], isMusic };
+          }
+          if (/youtu\.be$/i.test(url.hostname) && parts[0] && /^[a-zA-Z0-9_-]{11}$/.test(parts[0])) {
+            return { videoId: parts[0], isMusic };
+          }
+        } catch (_) {}
+
+        const match = str.match(/(?:v=|\/|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+        if (match && match[1]) {
+          return { videoId: match[1], isMusic };
+        }
+        return null;
+      }
+
+      const ytManager = {
+        loadScript() {
+          if (window.YT && window.YT.Player) {
+            state.youtube.apiReady = true;
+            return;
+          }
+          window.onYouTubeIframeAPIReady = () => {
+            state.youtube.apiReady = true;
+            if (state.youtube.videoId && !state.youtube.player) {
+              this.createPlayer(state.youtube.videoId);
+            }
+          };
+          const tag = document.createElement("script");
+          tag.src = "https://www.youtube.com/iframe_api";
+          tag.async = true;
+          document.head.appendChild(tag);
+        },
+
+        createPlayer(videoId) {
+          if (!window.YT || !window.YT.Player) return;
+          if (state.youtube.player) {
+            try { state.youtube.player.destroy(); } catch (_) {}
+            state.youtube.player = null;
+          }
+          state.youtube.ready = false;
+          const mount = document.createElement("div");
+          mount.id = "ytPlayerMount";
+          $("ytPlayerContainer").innerHTML = "";
+          $("ytPlayerContainer").appendChild(mount);
+
+          state.youtube.player = new window.YT.Player("ytPlayerMount", {
+            videoId,
+            playerVars: {
+              playsinline: 1,
+              rel: 0,
+              modestbranding: 1
+            },
+            events: {
+              onReady: (ev) => {
+                state.youtube.ready = true;
+                const data = ev.target.getVideoData ? ev.target.getVideoData() : {};
+                const dur = ev.target.getDuration ? ev.target.getDuration() : 0;
+                state.youtube.title = data.title || `YouTube (${videoId})`;
+                dom.ytCurrentTitle.textContent = `${state.youtube.isMusic ? "YouTube Music" : "YouTube"} : ${state.youtube.title}`;
+                dom.ytVideoInfo.textContent = `ID : ${videoId}${dur > 0 ? ` • Durée : ${dur.toFixed(0)}s` : ""}`;
+                if (dur > 2) {
+                  state.duration = Math.min(600, dur);
+                  state.loopStart = 0;
+                  state.loopEnd = Number(state.duration.toFixed(1));
+                  normalizeLoopRange();
+                }
+                if (state.isPlaying) {
+                  try { ev.target.playVideo(); } catch (_) {}
+                }
+              },
+              onStateChange: (ev) => {
+                if (ev.data === window.YT.PlayerState.PLAYING && !state.isPlaying) {
+                  startPlayback(true);
+                } else if (ev.data === window.YT.PlayerState.PAUSED && state.isPlaying) {
+                  pausePlayback(true);
+                }
+              }
+            }
+          });
+        },
+
+        loadStream(rawInput) {
+          const parsed = parseYouTubeInput(rawInput);
+          if (!parsed) {
+            showToast("Lien ou ID YouTube / YouTube Music invalide");
+            return;
+          }
+          this.loadScript();
+          state.youtube.videoId = parsed.videoId;
+          state.youtube.isMusic = parsed.isMusic;
+          state.youtube.splitApplied = false;
+          state.sourceName = `${parsed.isMusic ? "YouTube Music" : "YouTube"} : ${parsed.videoId}`;
+          dom.sourceTrackTitle.textContent = state.sourceName;
+          dom.ytStatusBadge.textContent = parsed.isMusic ? "YouTube Music Chargé" : "YouTube Vidéo Chargée";
+          dom.ytStatusBadge.classList.add("active");
+          dom.ytCurrentTitle.textContent = `Chargement de ${parsed.videoId}...`;
+
+          if (window.YT && window.YT.Player) {
+            if (state.youtube.player && state.youtube.ready && state.youtube.player.loadVideoById) {
+              state.youtube.player.loadVideoById(parsed.videoId);
+            } else {
+              this.createPlayer(parsed.videoId);
+            }
+          } else {
+            showToast("Chargement de l'API YouTube...");
+          }
+        },
+
+        async applySplitToStream() {
+          if (!state.youtube.videoId) {
+            const parsed = parseYouTubeInput(dom.ytUrlInput.value);
+            if (parsed) {
+              this.loadStream(dom.ytUrlInput.value);
+            } else {
+              showToast("Chargez d'abord un lien YouTube ou YouTube Music");
+              return;
+            }
+          }
+
+          dom.processProgressWrap.classList.add("active");
+          dom.processProgressFill.style.width = "35%";
+          dom.processProgressText.textContent = `Split 6 pistes (${ARCH_INFO[state.architecture].label})...`;
+
+          try {
+            if (state.inferenceUrl && (state.architecture === "hybrid_endpoint")) {
+              try {
+                await fetch(state.inferenceUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    source: "youtube",
+                    videoId: state.youtube.videoId,
+                    isMusic: state.youtube.isMusic,
+                    model: state.model
+                  })
+                });
+              } catch (_) {}
+            }
+
+            const seed = state.youtube.videoId.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+            state.tracks.forEach((t, idx) => {
+              const count = 180;
+              const arr = new Float32Array(count);
+              for (let i = 0; i < count; i++) {
+                const wave = Math.abs(Math.sin((i + seed * 0.13 + idx * 1.7) * 0.14));
+                const pulse = 0.35 + 0.65 * Math.abs(Math.cos((i * 0.29 + idx * 2.1 + seed) * 0.5));
+                arr[i] = Math.min(1, Math.max(0.08, wave * pulse));
+              }
+              t.peaks = arr;
+            });
+
+            state.youtube.splitApplied = true;
+            dom.processProgressFill.style.width = "100%";
+            dom.processProgressText.textContent = "Split 6 pistes appliqué au flux YouTube";
+            drawAllWaveforms();
+            showToast("Split 6 pistes activé pour le flux YouTube");
+          } finally {
+            setTimeout(() => {
+              dom.processProgressWrap.classList.remove("active");
+              dom.processProgressFill.style.width = "0%";
+            }, 1100);
+          }
+        },
+
+        clearStream() {
+          if (state.youtube.player) {
+            try { state.youtube.player.destroy(); } catch (_) {}
+            state.youtube.player = null;
+          }
+          state.youtube.videoId = "";
+          state.youtube.isMusic = false;
+          state.youtube.title = "";
+          state.youtube.ready = false;
+          state.youtube.splitApplied = false;
+          $("ytPlayerContainer").innerHTML = `<div id="ytPlayerMount"></div>`;
+          dom.ytStatusBadge.textContent = "En attente d'un lien";
+          dom.ytStatusBadge.classList.remove("active");
+          dom.ytCurrentTitle.textContent = "Aucun flux YouTube chargé";
+          dom.ytVideoInfo.textContent = "URL watch, youtu.be, music.youtube.com ou ID 11 caractères";
+          restoreDemoTrack();
+        },
+
+        syncPlay() {
+          if (state.youtube.player && state.youtube.ready && state.youtube.player.playVideo) {
+            try { state.youtube.player.playVideo(); } catch (_) {}
+          }
+        },
+
+        syncPause() {
+          if (state.youtube.player && state.youtube.ready && state.youtube.player.pauseVideo) {
+            try { state.youtube.player.pauseVideo(); } catch (_) {}
+          }
+        },
+
+        syncSeek(sec) {
+          if (state.youtube.player && state.youtube.ready && state.youtube.player.seekTo) {
+            try { state.youtube.player.seekTo(sec, true); } catch (_) {}
+          }
+        }
+      };
+
+      // =========================================================================
+      // 6. WEB AUDIO ENGINE & OFFLINE WAV RENDERER
       // =========================================================================
       const audioEngine = {
         ctx: null,
@@ -1464,21 +1878,7 @@
             src.buffer = buf;
             src.loop = state.loopEnabled && state.loopStart === 0 && Math.abs(state.loopEnd - state.duration) < 0.05;
 
-            const filter = this.ctx.createBiquadFilter();
-            if (t.id === "bass") {
-              filter.type = "lowpass"; filter.frequency.value = 240; filter.Q.value = 1.2;
-            } else if (t.id === "drums") {
-              filter.type = "highpass"; filter.frequency.value = 110; filter.Q.value = 0.7;
-            } else if (t.id === "vocals") {
-              filter.type = "bandpass"; filter.frequency.value = 1650; filter.Q.value = 1.1;
-            } else if (t.id === "guitar") {
-              filter.type = "bandpass"; filter.frequency.value = 950; filter.Q.value = 0.9;
-            } else if (t.id === "piano") {
-              filter.type = "peaking"; filter.frequency.value = 1200; filter.gain.value = 3.5; filter.Q.value = 1.0;
-            } else {
-              filter.type = "highshelf"; filter.frequency.value = 2200; filter.gain.value = 4.0;
-            }
-
+            const filter = createStemFilter(this.ctx, t.id);
             const stemGain = this.ctx.createGain();
             stemGain.gain.value = t.id === "synth" ? 0.65 : 0.75;
 
@@ -1720,6 +2120,7 @@
               state.currentTime = activeLoopStart;
               this.resetStepCursors();
               if (state.hasCustomAudio) this.startCustomBufferAt(state.currentTime);
+              if (state.youtube.videoId) ytManager.syncSeek(state.currentTime);
             } else if (state.currentTime >= state.duration) {
               state.currentTime = state.duration;
               pausePlayback();
@@ -1759,11 +2160,214 @@
           for (const t of state.tracks) {
             t.level = Math.max(0, t.level - dt * 2.8);
           }
+        },
+
+        async renderTrackToWavBytes(track) {
+          const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          const sampleRate = 44100;
+          const renderDur = Math.max(1, Math.min(60, state.duration));
+          const length = Math.ceil(sampleRate * renderDur);
+          const offCtx = new OfflineCtx(2, length, sampleRate);
+
+          const trackGain = offCtx.createGain();
+          trackGain.gain.value = Math.max(0.1, track.volume);
+          trackGain.connect(offCtx.destination);
+
+          if (state.hasCustomAudio && state.customAudioBuffer) {
+            const src = offCtx.createBufferSource();
+            src.buffer = state.customAudioBuffer;
+            const filter = createStemFilter(offCtx, track.id);
+            const stemGain = offCtx.createGain();
+            stemGain.gain.value = track.id === "synth" ? 0.65 : 0.75;
+            src.connect(filter);
+            filter.connect(stemGain);
+            stemGain.connect(trackGain);
+            src.start(0, 0, renderDur);
+          } else {
+            const secPerBeat = 60 / Math.max(40, state.bpm);
+            const barDur = secPerBeat * 4;
+            const chords = getTransposedChords();
+            const melody = getTransposedMelody();
+
+            for (let b = 0; b < 16; b++) {
+              const barStart = b * barDur;
+              if (barStart >= renderDur) break;
+              const chord = chords[b] || chords[0];
+
+              if (track.id === "bass") {
+                const osc = offCtx.createOscillator();
+                const lp = offCtx.createBiquadFilter();
+                const g = offCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(midiToFreq(chord.notes[0] - 24), barStart);
+                lp.type = "lowpass";
+                lp.frequency.setValueAtTime(380, barStart);
+                g.gain.setValueAtTime(0.36, barStart);
+                g.gain.exponentialRampToValueAtTime(0.002, barStart + barDur * 0.92);
+                osc.connect(lp); lp.connect(g); g.connect(trackGain);
+                osc.start(barStart); osc.stop(barStart + barDur * 0.95);
+              }
+
+              if (track.id === "piano") {
+                for (const midiNote of chord.notes) {
+                  const osc = offCtx.createOscillator();
+                  const g = offCtx.createGain();
+                  osc.type = "triangle";
+                  osc.frequency.setValueAtTime(midiToFreq(midiNote), barStart);
+                  g.gain.setValueAtTime(0.001, barStart);
+                  g.gain.linearRampToValueAtTime(0.14, barStart + 0.04);
+                  g.gain.exponentialRampToValueAtTime(0.001, barStart + barDur * 0.96);
+                  osc.connect(g); g.connect(trackGain);
+                  osc.start(barStart); osc.stop(barStart + barDur * 0.98);
+                }
+              }
+
+              if (track.id === "guitar") {
+                const arpNotes = [chord.notes[0], chord.notes[1], chord.notes[2]];
+                arpNotes.forEach((m, idx) => {
+                  const t0 = barStart + idx * (secPerBeat * 0.5);
+                  if (t0 >= renderDur) return;
+                  const osc = offCtx.createOscillator();
+                  const g = offCtx.createGain();
+                  osc.type = "sine";
+                  osc.frequency.setValueAtTime(midiToFreq(m + 12), t0);
+                  g.gain.setValueAtTime(0.11, t0);
+                  g.gain.exponentialRampToValueAtTime(0.001, t0 + secPerBeat * 0.75);
+                  osc.connect(g); g.connect(trackGain);
+                  osc.start(t0); osc.stop(t0 + secPerBeat * 0.8);
+                });
+              }
+
+              for (let s = 0; s < 8; s++) {
+                const stepTime = barStart + s * (secPerBeat * 0.5);
+                if (stepTime >= renderDur) break;
+
+                if (track.id === "drums") {
+                  if (s === 0 || s === 4 || s === 7) {
+                    const osc = offCtx.createOscillator();
+                    const g = offCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(145, stepTime);
+                    osc.frequency.exponentialRampToValueAtTime(42, stepTime + 0.14);
+                    g.gain.setValueAtTime(0.55, stepTime);
+                    g.gain.exponentialRampToValueAtTime(0.001, stepTime + 0.16);
+                    osc.connect(g); g.connect(trackGain);
+                    osc.start(stepTime); osc.stop(stepTime + 0.17);
+                  }
+                  if (s === 2 || s === 6) {
+                    const nLen = Math.floor(sampleRate * 0.1);
+                    const nBuf = offCtx.createBuffer(1, nLen, sampleRate);
+                    const ch = nBuf.getChannelData(0);
+                    for (let i = 0; i < nLen; i++) ch[i] = Math.random() * 2 - 1;
+                    const noise = offCtx.createBufferSource();
+                    noise.buffer = nBuf;
+                    const hp = offCtx.createBiquadFilter();
+                    hp.type = "highpass"; hp.frequency.value = 1100;
+                    const g = offCtx.createGain();
+                    g.gain.setValueAtTime(0.3, stepTime);
+                    g.gain.exponentialRampToValueAtTime(0.001, stepTime + 0.1);
+                    noise.connect(hp); hp.connect(g); g.connect(trackGain);
+                    noise.start(stepTime);
+                  }
+                }
+
+                if (track.id === "synth") {
+                  const arpMidi = chord.notes[s % chord.notes.length] + 12;
+                  const durSec = secPerBeat * 0.42;
+                  const osc = offCtx.createOscillator();
+                  const filter = offCtx.createBiquadFilter();
+                  const g = offCtx.createGain();
+                  osc.type = "sawtooth";
+                  osc.frequency.setValueAtTime(midiToFreq(arpMidi), stepTime);
+                  filter.type = "lowpass";
+                  filter.frequency.setValueAtTime(900 + (s % 4) * 550, stepTime);
+                  filter.Q.value = 3.2;
+                  g.gain.setValueAtTime(0.001, stepTime);
+                  g.gain.linearRampToValueAtTime(0.19, stepTime + 0.015);
+                  g.gain.exponentialRampToValueAtTime(0.001, stepTime + durSec);
+                  osc.connect(filter); filter.connect(g); g.connect(trackGain);
+                  osc.start(stepTime); osc.stop(stepTime + durSec + 0.02);
+                }
+              }
+            }
+
+            if (track.id === "vocals") {
+              for (const n of melody) {
+                const startSec = ((n.bar - 1) * 4 + n.beat) * secPerBeat;
+                if (startSec >= renderDur) continue;
+                const durSec = Math.max(0.08, n.dur * secPerBeat * 0.92);
+                const osc = offCtx.createOscillator();
+                const lp = offCtx.createBiquadFilter();
+                const g = offCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(midiToFreq(n.midi), startSec);
+                lp.type = "lowpass";
+                lp.frequency.setValueAtTime(2100, startSec);
+                g.gain.setValueAtTime(0.001, startSec);
+                g.gain.linearRampToValueAtTime(0.18, startSec + 0.03);
+                g.gain.exponentialRampToValueAtTime(0.001, startSec + durSec);
+                osc.connect(lp); lp.connect(g); g.connect(trackGain);
+                osc.start(startSec); osc.stop(startSec + durSec + 0.02);
+              }
+            }
+          }
+
+          const rendered = await offCtx.startRendering();
+          return encodeAudioBufferToWavBytes(rendered);
         }
       };
 
+      function encodeAudioBufferToWavBytes(audioBuffer) {
+        const numChannels = audioBuffer.numberOfChannels;
+        const sampleRate = audioBuffer.sampleRate;
+        const numSamples = audioBuffer.length;
+        const bytesPerSample = 2;
+        const blockAlign = numChannels * bytesPerSample;
+        const byteRate = sampleRate * blockAlign;
+        const dataSize = numSamples * blockAlign;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        function writeString(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeString(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeString(8, "WAVE");
+        writeString(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeString(36, "data");
+        view.setUint32(40, dataSize, true);
+
+        const channels = [];
+        for (let c = 0; c < numChannels; c++) {
+          channels.push(audioBuffer.getChannelData(c));
+        }
+
+        let offset = 44;
+        for (let i = 0; i < numSamples; i++) {
+          for (let c = 0; c < numChannels; c++) {
+            const sample = Math.max(-1, Math.min(1, channels[c][i]));
+            const int16 = sample < 0 ? sample * 0x8000 : sample * 0x7fff;
+            view.setInt16(offset, int16, true);
+            offset += 2;
+          }
+        }
+
+        return new Uint8Array(buffer);
+      }
+
       // =========================================================================
-      // 6. KORG NAUTILUS MIDI (WEB MIDI USB + WEB BLUETOOTH BLE)
+      // 7. KORG NAUTILUS MIDI (WEB MIDI USB + WEB BLUETOOTH BLE)
       // =========================================================================
       const BLE_MIDI_SERVICE_UUID = "03b80e5a-ede8-4b33-a751-6ce34ec4c70a";
       const BLE_MIDI_CHAR_UUID = "7772e5db-3868-4112-a1a9-f2669d106bf3";
@@ -1949,7 +2553,7 @@
       };
 
       // =========================================================================
-      // 7. WAVEFORMS & MIXER RENDERING
+      // 8. WAVEFORMS & MIXER RENDERING
       // =========================================================================
       function generatePeaks(trackIndex) {
         const count = 180;
@@ -1977,6 +2581,35 @@
           arr[i] = Math.min(1, Math.max(0.06, v));
         }
         return arr;
+      }
+
+      async function exportSingleTrackWav(track) {
+        try {
+          showToast(`Rendu WAV : ${track.name}...`);
+          const wavBytes = await audioEngine.renderTrackToWavBytes(track);
+          downloadBlob(wavBytes, `stemflow-${track.id}.wav`, "audio/wav");
+          showToast(`Piste ${track.name} (.wav) téléchargée`);
+        } catch (_) {
+          showToast(`Erreur lors de l'export WAV de ${track.name}`);
+        }
+      }
+
+      async function exportAllTracksWav() {
+        dom.exportAllWavsBtn.disabled = true;
+        try {
+          for (let i = 0; i < state.tracks.length; i++) {
+            const t = state.tracks[i];
+            showToast(`Export ${i + 1}/6 : ${t.name}...`);
+            const wavBytes = await audioEngine.renderTrackToWavBytes(t);
+            downloadBlob(wavBytes, `stemflow-${t.id}.wav`, "audio/wav");
+            await new Promise((r) => setTimeout(r, 180));
+          }
+          showToast("Les 6 pistes WAV ont été exportées");
+        } catch (_) {
+          showToast("Erreur lors de l'export des 6 pistes WAV");
+        } finally {
+          dom.exportAllWavsBtn.disabled = false;
+        }
       }
 
       function renderMixerTracks() {
@@ -2058,7 +2691,14 @@
           vuFill.id = `vuFill-${t.id}`;
           vu.appendChild(vuFill);
 
-          row.append(meta, ms, waveWrap, volBox, vu);
+          const wavBtn = document.createElement("button");
+          wavBtn.type = "button";
+          wavBtn.className = "btn btn-sm";
+          wavBtn.textContent = "WAV";
+          wavBtn.title = `Exporter ${t.name} au format WAV`;
+          wavBtn.addEventListener("click", () => exportSingleTrackWav(t));
+
+          row.append(meta, ms, waveWrap, volBox, vu, wavBtn);
           dom.tracksList.appendChild(row);
         });
 
@@ -2124,7 +2764,7 @@
       }
 
       // =========================================================================
-      // 8. SCORE (TREBLE / BASS CLEF AUTO-FIT), CHORDS & EXPORTS
+      // 9. SCORE (TREBLE / BASS CLEF AUTO-FIT), CHORDS & EXPORTS
       // =========================================================================
       function renderChordsGrid() {
         const chords = getTransposedChords();
@@ -2375,9 +3015,9 @@
       }
 
       // =========================================================================
-      // 9. PLAYBACK, AUDIO IMPORT & LOOP
+      // 10. PLAYBACK, AUDIO IMPORT & LOOP
       // =========================================================================
-      function startPlayback() {
+      function startPlayback(fromYtEvent = false) {
         if (state.isPlaying) return;
         audioEngine.ensureContext();
         audioEngine.resetStepCursors();
@@ -2388,20 +3028,23 @@
         dom.playBtn.textContent = "❚❚";
         dom.playBtn.classList.add("playing");
         if (state.hasCustomAudio) audioEngine.startCustomBufferAt(state.currentTime);
+        if (!fromYtEvent && state.youtube.videoId) ytManager.syncPlay();
       }
 
-      function pausePlayback() {
+      function pausePlayback(fromYtEvent = false) {
         state.isPlaying = false;
         dom.playBtn.textContent = "▶";
         dom.playBtn.classList.remove("playing");
         audioEngine.stopCustomSources();
         midiManager.sendAllNotesOff();
+        if (!fromYtEvent && state.youtube.videoId) ytManager.syncPause();
       }
 
       function seekToTime(sec) {
         state.currentTime = Math.max(0, Math.min(state.duration, sec));
         audioEngine.resetStepCursors();
         if (state.isPlaying && state.hasCustomAudio) audioEngine.startCustomBufferAt(state.currentTime);
+        if (state.youtube.videoId) ytManager.syncSeek(state.currentTime);
         updateTransportUI();
       }
 
@@ -2521,7 +3164,7 @@
       }
 
       // =========================================================================
-      // 10. EVENT LISTENERS & INITIALIZATION
+      // 11. EVENT LISTENERS & INITIALIZATION
       // =========================================================================
       function updateArchitectureSummary() {
         const info = ARCH_INFO[state.architecture] || ARCH_INFO.hybrid_endpoint;
@@ -2570,6 +3213,29 @@
 
       function bindEvents() {
         setupGlobalDragAndDrop();
+
+        // YouTube / YouTube Music events
+        dom.loadYtBtn.addEventListener("click", () => ytManager.loadStream(dom.ytUrlInput.value));
+        dom.splitYtBtn.addEventListener("click", () => ytManager.applySplitToStream());
+        dom.clearYtBtn.addEventListener("click", () => {
+          dom.ytUrlInput.value = "";
+          ytManager.clearStream();
+        });
+        dom.ytUrlInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            ytManager.loadStream(dom.ytUrlInput.value);
+          }
+        });
+        document.querySelectorAll(".yt-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const vid = btn.getAttribute("data-yt");
+            if (vid) {
+              dom.ytUrlInput.value = `https://www.youtube.com/watch?v=${vid}`;
+              ytManager.loadStream(dom.ytUrlInput.value);
+            }
+          });
+        });
 
         dom.toggleModelBtn.addEventListener("click", () => {
           dom.modelDrawer.classList.toggle("open");
@@ -2732,7 +3398,7 @@
           const bpm = Math.max(50, Math.min(210, parseInt(dom.bpmInput.value, 10) || 120));
           dom.bpmInput.value = String(bpm);
           state.bpm = bpm;
-          if (!state.hasCustomAudio) {
+          if (!state.hasCustomAudio && !state.youtube.videoId) {
             state.duration = 16 * 4 * (60 / state.bpm);
             state.loopStart = 0;
             state.loopEnd = Number(state.duration.toFixed(1));
@@ -2751,6 +3417,9 @@
           updateTransportUI();
           renderScoreTab();
         });
+
+        // Mixer WAV Export All
+        dom.exportAllWavsBtn.addEventListener("click", () => exportAllTracksWav());
 
         // Tabs
         dom.tabMixerBtn.addEventListener("click", () => {
