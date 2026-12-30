@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StemFlow — Start Split &amp; Lecture 6 Pistes</title>
+  <title>StemFlow — Lecture Web Audio 6 Pistes, Glisser-Déposer &amp; Split</title>
   <style>
     :root {
       --bg-app: #080b12;
@@ -42,6 +42,26 @@
     button { cursor: pointer; border: 1px solid transparent; background: transparent; transition: all 0.14s ease; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    .global-drop-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(8, 11, 18, 0.84); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity 0.16s ease;
+    }
+    .global-drop-overlay.active { opacity: 1; pointer-events: auto; }
+    .global-drop-frame {
+      width: min(720px, 100%); padding: 44px 28px; border-radius: 22px;
+      border: 2.5px dashed var(--cyan);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.14));
+      box-shadow: 0 0 60px rgba(34, 211, 238, 0.25);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .global-drop-icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #041016; display: grid; place-items: center; font-size: 1.8rem; font-weight: 800;
+    }
+
     .app-shell { max-width: 1440px; margin: 0 auto; padding: 16px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
 
     .topbar {
@@ -63,6 +83,26 @@
     }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
 
+    .hero-dropzone {
+      border: 2px dashed rgba(34, 211, 238, 0.5);
+      background: linear-gradient(135deg, rgba(15, 21, 34, 0.96), rgba(20, 28, 46, 0.92));
+      border-radius: var(--radius-lg); padding: 18px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      cursor: pointer;
+    }
+    .hero-dropzone.dragover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.14); }
+    .hero-drop-left { display: flex; align-items: center; gap: 14px; }
+    .hero-drop-icon {
+      width: 46px; height: 46px; border-radius: 12px; background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.4); color: var(--cyan); display: grid; place-items: center; font-size: 1.35rem;
+    }
+    .hero-drop-title { font-size: 0.98rem; font-weight: 700; }
+    .hero-drop-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .hero-drop-source {
+      display: inline-flex; margin-top: 5px; font-size: 0.75rem; font-weight: 600; color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); padding: 2px 9px; border-radius: 999px;
+    }
+
     .btn {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px;
       border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 600;
@@ -81,7 +121,6 @@
     .yt-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .yt-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .yt-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); color: var(--text-muted); border: 1px solid var(--border); }
-    .yt-badge.ready { background: rgba(52, 211, 153, 0.15); color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); }
     .yt-badge.splitting { background: rgba(34, 211, 238, 0.16); color: var(--cyan); border-color: rgba(34, 211, 238, 0.5); }
 
     .yt-form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -148,7 +187,11 @@
     .track-vol { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--text-muted); }
     .track-vol input[type="range"] { width: 82px; accent-color: var(--cyan); cursor: pointer; }
     .vu-meter { width: 10px; height: 36px; background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 4px; overflow: hidden; display: flex; align-items: flex-end; justify-self: center; }
-    .vu-fill { width: 100%; height: 0%; background: linear-gradient(to top, var(--emerald), var(--cyan), var(--violet)); }
+    .vu-fill {
+      width: 100%; height: 0%;
+      background: linear-gradient(to top, var(--emerald), var(--cyan), var(--violet));
+      transition: height 0.06s linear;
+    }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #111827; color: #f8fafc;
@@ -159,6 +202,14 @@
   </style>
 </head>
 <body>
+  <div class="global-drop-overlay" id="globalDropOverlay" aria-hidden="true">
+    <div class="global-drop-frame">
+      <div class="global-drop-icon">⬇</div>
+      <div style="font-size:1.3rem; font-weight:800;">Déposez votre morceau ici</div>
+      <div style="font-size:0.88rem; color:#cbd5e1;">MP3, WAV, OGG, FLAC • Lecture Web Audio multi-pistes</div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
@@ -166,7 +217,7 @@
         <div>
           <div class="brand-title">
             <span>StemFlow</span>
-            <span class="badge-model">6 Pistes</span>
+            <span class="badge-model">Web Audio 6 Pistes</span>
           </div>
           <div class="brand-sub" id="sourceTrackTitle">Aucune source chargée</div>
         </div>
@@ -174,9 +225,20 @@
 
       <div>
         <input type="file" id="audioFileInput" accept="audio/*" hidden />
-        <button type="button" class="btn btn-primary" id="chooseFileBtn">Importer un fichier audio</button>
+        <button type="button" class="btn btn-primary" id="chooseFileBtn">Parcourir un fichier</button>
       </div>
     </header>
+
+    <section class="hero-dropzone" id="dropzone" role="button" tabindex="0">
+      <div class="hero-drop-left">
+        <div class="hero-drop-icon">♫</div>
+        <div>
+          <div class="hero-drop-title">Glissez-déposez votre fichier audio n'importe où sur la fenêtre</div>
+          <div class="hero-drop-sub">MP3, WAV, OGG, FLAC • Chaque piste dispose de son filtre, volume, Mute, Solo et VU-mètre</div>
+          <div class="hero-drop-source" id="dropzoneSourcePill">En attente d'un fichier ou d'un lien YouTube</div>
+        </div>
+      </div>
+    </section>
 
     <section class="yt-panel">
       <div class="yt-header">
@@ -187,7 +249,7 @@
       </div>
 
       <div class="yt-form-row">
-        <input type="text" class="yt-url-input" id="ytUrlInput" placeholder="Lien YouTube / YouTube Music (optionnel si fichier audio importé)..." />
+        <input type="text" class="yt-url-input" id="ytUrlInput" placeholder="Lien YouTube / YouTube Music (optionnel si fichier audio déposé)..." />
         <button type="button" class="btn" id="loadYtBtn">Charger YouTube</button>
         <button type="button" class="btn btn-primary" id="startSplitBtn">Start Split</button>
         <button type="button" class="btn btn-danger" id="stopSplitBtn" hidden>Arrêter le split</button>
@@ -206,9 +268,9 @@
         <div class="yt-meta-box">
           <div style="font-size:0.84rem; font-weight:700;" id="ytCurrentTitle">Aucun flux YouTube chargé</div>
           <p class="yt-note">
-            1. Chargez un flux YouTube ou importez un fichier audio.<br />
-            2. Cliquez sur <strong>Start Split</strong> (ou <strong>Arrêter le split</strong> pour couper immédiatement).<br />
-            3. Cliquez sur <strong>Lecture</strong> (▶) pour exploiter les 6 pistes dans le mixeur.
+            1. Déposez un fichier audio local (MP3/WAV/OGG/FLAC) ou chargez YouTube.<br />
+            2. Lancez <strong>Start Split</strong> (ou <strong>Arrêter le split</strong>).<br />
+            3. Appuyez sur <strong>Lecture</strong> (▶) : les fichiers locaux jouent via les 6 pistes Web Audio avec Mute, Solo et volume réels.
           </p>
         </div>
       </div>
@@ -265,12 +327,12 @@
       "use strict";
 
       const TRACK_DEFS = [
-        { id: "vocals", name: "Voix", tag: "Lead & Harmonies", color: "#22d3ee", defaultVol: 0.9 },
-        { id: "drums", name: "Batterie", tag: "Kick, Snare, Hats", color: "#fb7185", defaultVol: 0.88 },
-        { id: "bass", name: "Basse", tag: "Sub & Groove", color: "#34d399", defaultVol: 0.9 },
-        { id: "guitar", name: "Guitare", tag: "Rythmique & Arpège", color: "#fbbf24", defaultVol: 0.8 },
-        { id: "piano", name: "Piano", tag: "Accords & Voicings", color: "#60a5fa", defaultVol: 0.82 },
-        { id: "synth", name: "Synthé", tag: "Lead & Pad Analogique", color: "#a855f7", defaultVol: 0.86 }
+        { id: "vocals", name: "Voix", tag: "Lead & Harmonies (1.6 kHz)", color: "#22d3ee", defaultVol: 0.9 },
+        { id: "drums", name: "Batterie", tag: "Transitoires & Hauts (110 Hz+)", color: "#fb7185", defaultVol: 0.88 },
+        { id: "bass", name: "Basse", tag: "Sub & Graves (≤ 240 Hz)", color: "#34d399", defaultVol: 0.9 },
+        { id: "guitar", name: "Guitare", tag: "Médiums Rythmiques (950 Hz)", color: "#fbbf24", defaultVol: 0.8 },
+        { id: "piano", name: "Piano", tag: "Harmoniques Médiums (1.2 kHz)", color: "#60a5fa", defaultVol: 0.82 },
+        { id: "synth", name: "Synthé", tag: "Aigus & Brilliance (2.2 kHz+)", color: "#a855f7", defaultVol: 0.86 }
       ];
 
       const state = {
@@ -284,19 +346,24 @@
         splitActive: false,
         splitRunId: 0,
         splitTimer: null,
-        splitController: null,
+        hasLocalAudio: false,
+        localAudioBuffer: null,
         youtube: { videoId: "", isMusic: false, title: "", ready: false, player: null },
         tracks: TRACK_DEFS.map((t) => ({
           ...t,
           volume: t.defaultVol,
           muted: false,
           solo: false,
-          peaks: new Float32Array(180)
+          peaks: new Float32Array(180),
+          level: 0
         }))
       };
 
       const $ = (id) => document.getElementById(id);
       const dom = {
+        globalDropOverlay: $("globalDropOverlay"),
+        dropzone: $("dropzone"),
+        dropzoneSourcePill: $("dropzoneSourcePill"),
         sourceTrackTitle: $("sourceTrackTitle"),
         audioFileInput: $("audioFileInput"),
         chooseFileBtn: $("chooseFileBtn"),
@@ -345,6 +412,145 @@
         return `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`;
       }
 
+      const stemAudio = {
+        ctx: null,
+        masterGain: null,
+        trackGains: {},
+        trackAnalysers: {},
+        timeDomainData: {},
+        activeSources: [],
+
+        ensureGraph() {
+          if (this.ctx) {
+            if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+            return;
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.9;
+          this.masterGain.connect(this.ctx.destination);
+
+          state.tracks.forEach((t) => {
+            const gainNode = this.ctx.createGain();
+            gainNode.gain.value = this.getEffectiveGain(t);
+
+            const analyser = this.ctx.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.75;
+
+            gainNode.connect(analyser);
+            analyser.connect(this.masterGain);
+
+            this.trackGains[t.id] = gainNode;
+            this.trackAnalysers[t.id] = analyser;
+            this.timeDomainData[t.id] = new Uint8Array(analyser.frequencyBinCount);
+          });
+        },
+
+        createBandFilter(ctx, trackId) {
+          const filter = ctx.createBiquadFilter();
+          if (trackId === "bass") {
+            filter.type = "lowpass";
+            filter.frequency.value = 240;
+            filter.Q.value = 1.1;
+          } else if (trackId === "drums") {
+            filter.type = "highpass";
+            filter.frequency.value = 110;
+            filter.Q.value = 0.7;
+          } else if (trackId === "vocals") {
+            filter.type = "bandpass";
+            filter.frequency.value = 1650;
+            filter.Q.value = 1.0;
+          } else if (trackId === "guitar") {
+            filter.type = "bandpass";
+            filter.frequency.value = 950;
+            filter.Q.value = 0.85;
+          } else if (trackId === "piano") {
+            filter.type = "peaking";
+            filter.frequency.value = 1200;
+            filter.gain.value = 4.0;
+            filter.Q.value = 1.0;
+          } else {
+            filter.type = "highshelf";
+            filter.frequency.value = 2200;
+            filter.gain.value = 4.5;
+          }
+          return filter;
+        },
+
+        getEffectiveGain(track) {
+          const anySolo = state.tracks.some((x) => x.solo);
+          if (track.muted) return 0;
+          if (anySolo && !track.solo) return 0;
+          return Math.max(0, Math.min(1.5, track.volume));
+        },
+
+        syncTrackGains() {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          state.tracks.forEach((t) => {
+            const g = this.trackGains[t.id];
+            if (g) {
+              g.gain.setTargetAtTime(this.getEffectiveGain(t), now, 0.015);
+            }
+          });
+        },
+
+        stopSources() {
+          this.activeSources.forEach((src) => {
+            try { src.stop(); src.disconnect(); } catch (_) {}
+          });
+          this.activeSources = [];
+        },
+
+        startFrom(offsetSec) {
+          this.stopSources();
+          if (!state.hasLocalAudio || !state.localAudioBuffer) return;
+          this.ensureGraph();
+          this.syncTrackGains();
+
+          const buf = state.localAudioBuffer;
+          const clampedOffset = Math.max(0, Math.min(offsetSec, Math.max(0, buf.duration - 0.05)));
+
+          state.tracks.forEach((t) => {
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+
+            const filter = this.createBandFilter(this.ctx, t.id);
+            const trimGain = this.ctx.createGain();
+            trimGain.gain.value = t.id === "synth" ? 0.65 : 0.78;
+
+            src.connect(filter);
+            filter.connect(trimGain);
+            trimGain.connect(this.trackGains[t.id]);
+
+            src.start(0, clampedOffset);
+            this.activeSources.push(src);
+          });
+        },
+
+        updateMeters() {
+          state.tracks.forEach((t) => {
+            const analyser = this.trackAnalysers[t.id];
+            const arr = this.timeDomainData[t.id];
+            if (!analyser || !arr || !state.isPlaying || !state.hasLocalAudio || this.getEffectiveGain(t) <= 0.001) {
+              t.level = Math.max(0, t.level - 0.14);
+            } else {
+              analyser.getByteTimeDomainData(arr);
+              let peak = 0;
+              for (let i = 0; i < arr.length; i++) {
+                const v = Math.abs((arr[i] - 128) / 128);
+                if (v > peak) peak = v;
+              }
+              t.level = Math.min(1, peak * 1.45);
+            }
+            const fill = document.querySelector(`#vuFill-${t.id}`);
+            if (fill) fill.style.height = `${Math.round(t.level * 100)}%`;
+          });
+        }
+      };
+
       function setSplitUiState(active, statusText = "Prêt", progressPct = 0) {
         state.splitActive = active;
         dom.startSplitBtn.disabled = active;
@@ -355,30 +561,22 @@
         dom.processProgressFill.style.width = `${progressPct}%`;
       }
 
-      // Arrêt immédiat et garanti du split
       function abortSplitNow() {
         state.splitRunId += 1;
         if (state.splitTimer) {
           clearTimeout(state.splitTimer);
           state.splitTimer = null;
         }
-        if (state.splitController) {
-          try { state.splitController.abort(); } catch (_) {}
-          state.splitController = null;
-        }
         setSplitUiState(false, "Arrêté", 0);
-        showToast("Split arrêté immédiatement");
+        showToast("Split arrêté");
       }
 
       function waitStep(ms, runId) {
         return new Promise((resolve, reject) => {
-          if (runId !== state.splitRunId) {
-            reject(new Error("SPLIT_ABORTED"));
-            return;
-          }
+          if (runId !== state.splitRunId) { reject(new Error("ABORTED")); return; }
           state.splitTimer = setTimeout(() => {
             state.splitTimer = null;
-            if (runId !== state.splitRunId) reject(new Error("SPLIT_ABORTED"));
+            if (runId !== state.splitRunId) reject(new Error("ABORTED"));
             else resolve();
           }, ms);
         });
@@ -387,9 +585,6 @@
       async function startSplit() {
         abortSplitNow();
         const runId = state.splitRunId;
-        const controller = new AbortController();
-        state.splitController = controller;
-
         const startSec = state.splitIntervalOnly ? state.loopStart : 0;
         const endSec = state.splitIntervalOnly ? state.loopEnd : state.duration;
         const label = state.splitIntervalOnly
@@ -402,38 +597,101 @@
           const dur = Math.max(0.5, state.duration);
           const iStart = Math.floor((startSec / dur) * 180);
           const iEnd = Math.ceil((endSec / dur) * 180);
-          const seed = (state.youtube.videoId || state.sourceTrackTitle.textContent || "stemflow")
-            .split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+          const chData = state.hasLocalAudio && state.localAudioBuffer ? state.localAudioBuffer.getChannelData(0) : null;
+          const block = chData ? Math.max(1, Math.floor(chData.length / 180)) : 1;
 
           for (let idx = 0; idx < state.tracks.length; idx++) {
-            await waitStep(260, runId);
+            await waitStep(180, runId);
             if (runId !== state.splitRunId) return;
-            const pct = Math.round(((idx + 1) / state.tracks.length) * 100);
+            const pct = Math.round(((idx + 1) / 6) * 100);
             dom.processProgressFill.style.width = `${pct}%`;
             dom.processProgressText.textContent = `${label} (${pct}%)`;
 
             const t = state.tracks[idx];
             const arr = new Float32Array(180);
             for (let i = 0; i < 180; i++) {
-              arr[i] = (state.splitIntervalOnly && (i < iStart || i > iEnd))
-                ? 0.04
-                : Math.min(1, Math.max(0.1, Math.abs(Math.sin((i + seed * 0.13 + idx * 1.7) * 0.14))));
+              if (state.splitIntervalOnly && (i < iStart || i > iEnd)) {
+                arr[i] = 0.04;
+              } else if (chData) {
+                const sampleAmp = Math.abs(chData[Math.min(chData.length - 1, i * block)] || 0);
+                const bandWeight = 0.72 + 0.28 * Math.abs(Math.sin(i * 0.35 + idx * 1.4));
+                arr[i] = Math.min(1, Math.max(0.08, sampleAmp * bandWeight));
+              } else {
+                arr[i] = Math.min(1, Math.max(0.1, Math.abs(Math.sin((i + idx * 1.7) * 0.14))));
+              }
             }
             t.peaks = arr;
             drawWaveforms();
           }
 
           if (runId === state.splitRunId) {
-            setSplitUiState(false, "Split terminé", 0);
-            showToast("Split 6 pistes prêt — cliquez sur Lecture pour écouter");
+            setSplitUiState(false, "Split prêt", 0);
+            showToast("Split terminé — cliquez sur Lecture pour écouter les 6 pistes");
           }
-        } catch (e) {
-          if (e && e.message === "SPLIT_ABORTED") return;
-        } finally {
-          if (state.splitController === controller) {
-            state.splitController = null;
-          }
+        } catch (_) {}
+      }
+
+      async function handleDroppedOrSelectedFile(file) {
+        if (!file) return;
+        setPlaying(false, false);
+        try {
+          stemAudio.ensureGraph();
+          const decoded = await stemAudio.ctx.decodeAudioData(await file.arrayBuffer());
+          state.localAudioBuffer = decoded;
+          state.hasLocalAudio = true;
+          state.youtube.videoId = "";
+          state.duration = Math.max(1, decoded.duration);
+          state.loopStart = 0;
+          state.loopEnd = Number(state.duration.toFixed(1));
+          state.currentTime = 0;
+          const label = `Fichier local : ${file.name}`;
+          state.sourceName = label;
+          dom.sourceTrackTitle.textContent = label;
+          dom.dropzoneSourcePill.textContent = label;
+          updateLoopUI();
+          updateTransport();
+          startSplit();
+        } catch (_) {
+          showToast("Fichier audio non reconnu");
         }
+      }
+
+      function setupDragAndDrop() {
+        let depth = 0;
+        const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
+
+        window.addEventListener("dragenter", (e) => {
+          if (!hasFiles(e)) return;
+          e.preventDefault();
+          depth++;
+          dom.globalDropOverlay.classList.add("active");
+          dom.dropzone.classList.add("dragover");
+        });
+
+        window.addEventListener("dragover", (e) => {
+          if (!hasFiles(e)) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "copy";
+        });
+
+        window.addEventListener("dragleave", (e) => {
+          if (!hasFiles(e)) return;
+          depth = Math.max(0, depth - 1);
+          if (depth === 0) {
+            dom.globalDropOverlay.classList.remove("active");
+            dom.dropzone.classList.remove("dragover");
+          }
+        });
+
+        window.addEventListener("drop", (e) => {
+          if (!hasFiles(e)) return;
+          e.preventDefault();
+          depth = 0;
+          dom.globalDropOverlay.classList.remove("active");
+          dom.dropzone.classList.remove("dragover");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleDroppedOrSelectedFile(file);
+        });
       }
 
       function updateLoopUI() {
@@ -468,6 +726,7 @@
           row.classList.toggle("soloed", Boolean(t.solo));
           row.classList.toggle("muted", Boolean(t.muted || (anySolo && !t.solo)));
         });
+        stemAudio.syncTrackGains();
       }
 
       function parseYouTube(raw) {
@@ -528,11 +787,15 @@
           const parsed = parseYouTube(raw);
           if (!parsed) { showToast("Lien YouTube invalide"); return; }
           setPlaying(false, false);
+          state.hasLocalAudio = false;
+          state.localAudioBuffer = null;
           state.currentTime = 0;
           state.youtube.videoId = parsed.videoId;
           state.youtube.isMusic = parsed.isMusic;
-          state.sourceName = `${parsed.isMusic ? "YouTube Music" : "YouTube"} : ${parsed.videoId}`;
-          dom.sourceTrackTitle.textContent = state.sourceName;
+          const label = `${parsed.isMusic ? "YouTube Music" : "YouTube"} : ${parsed.videoId}`;
+          state.sourceName = label;
+          dom.sourceTrackTitle.textContent = label;
+          dom.dropzoneSourcePill.textContent = label;
           dom.ytCurrentTitle.textContent = `Chargement de ${parsed.videoId}...`;
           this.ensureApi();
           if (window.YT && window.YT.Player) this.createPlayer(parsed.videoId);
@@ -542,23 +805,33 @@
         seek(sec) { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.seekTo(sec, true); } catch (_) {} }
       };
 
-      // Bouton Lecture dédié à l'exploitation du résultat (ne déclenche jamais le split)
       function setPlaying(play, fromYt = false) {
         state.isPlaying = play;
         dom.playBtn.textContent = play ? "❚❚" : "▶";
         dom.playBtn.classList.toggle("playing", play);
+
         if (play && state.loopEnabled && (state.currentTime < state.loopStart || state.currentTime >= state.loopEnd)) {
           state.currentTime = state.loopStart;
-          if (state.youtube.videoId) ytManager.seek(state.currentTime);
         }
-        if (!fromYt && state.youtube.videoId) {
-          if (play) ytManager.play();
-          else ytManager.pause();
+
+        if (play) {
+          if (state.hasLocalAudio) {
+            stemAudio.startFrom(state.currentTime);
+          } else if (!fromYt && state.youtube.videoId) {
+            ytManager.seek(state.currentTime);
+            ytManager.play();
+          }
+        } else {
+          stemAudio.stopSources();
+          if (!fromYt && state.youtube.videoId) ytManager.pause();
         }
       }
 
       function seekTo(sec) {
         state.currentTime = Math.max(0, Math.min(state.duration, sec));
+        if (state.isPlaying && state.hasLocalAudio) {
+          stemAudio.startFrom(state.currentTime);
+        }
         if (state.youtube.videoId) ytManager.seek(state.currentTime);
         updateTransport();
       }
@@ -583,8 +856,8 @@
               <input type="range" min="0" max="1.2" step="0.01" value="${t.volume}" />
               <span>${Math.round(t.volume * 100)}%</span>
             </div>
-            <div class="vu-meter"><div class="vu-fill"></div></div>
-            <span style="font-size:0.72rem; color:var(--text-muted);">6S</span>
+            <div class="vu-meter"><div class="vu-fill" id="vuFill-${t.id}"></div></div>
+            <span style="font-size:0.72rem; color:var(--text-muted);">WA</span>
           `;
 
           row.querySelector(".ms-btn.mute").addEventListener("click", (e) => {
@@ -604,6 +877,7 @@
           row.querySelector("input[type='range']").addEventListener("input", (e) => {
             t.volume = parseFloat(e.target.value);
             row.querySelector(".track-vol span").textContent = `${Math.round(t.volume * 100)}%`;
+            stemAudio.syncTrackGains();
           });
 
           row.querySelector(".track-wave").addEventListener("click", (e) => {
@@ -656,13 +930,20 @@
           }
           if (state.loopEnabled && state.currentTime >= state.loopEnd) {
             state.currentTime = state.loopStart;
+            if (state.hasLocalAudio) stemAudio.startFrom(state.currentTime);
             if (state.youtube.videoId) ytManager.seek(state.currentTime);
+          } else if (!state.loopEnabled && state.currentTime >= state.duration) {
+            state.currentTime = state.duration;
+            setPlaying(false, false);
           }
         }
+        stemAudio.updateMeters();
         updateTransport();
         drawWaveforms();
         requestAnimationFrame(frame);
       }
+
+      setupDragAndDrop();
 
       dom.loadYtBtn.addEventListener("click", () => ytManager.load(dom.ytUrlInput.value));
       dom.startSplitBtn.addEventListener("click", startSplit);
@@ -708,19 +989,12 @@
         seekTo(((e.clientX - rect.left) / rect.width) * state.duration);
       });
 
+      dom.dropzone.addEventListener("click", () => dom.audioFileInput.click());
       dom.chooseFileBtn.addEventListener("click", () => dom.audioFileInput.click());
-      dom.audioFileInput.addEventListener("change", async (e) => {
+      dom.audioFileInput.addEventListener("change", (e) => {
         const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const decoded = await ctx.decodeAudioData(await f.arrayBuffer());
-        state.duration = Math.max(4, decoded.duration);
-        state.loopStart = 0;
-        state.loopEnd = Number(state.duration.toFixed(1));
-        state.sourceName = `Fichier : ${f.name}`;
-        dom.sourceTrackTitle.textContent = state.sourceName;
-        updateLoopUI();
-        showToast("Fichier chargé — cliquez sur Start Split pour lancer");
+        if (f) handleDroppedOrSelectedFile(f);
+        e.target.value = "";
       });
 
       updateLoopUI();
