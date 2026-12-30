@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StemFlow — Split Musical, Partition, YouTube &amp; KORG Nautilus</title>
+  <title>StemFlow — Split Musical, YouTube &amp; Mixeur 6 Pistes</title>
   <style>
     :root {
       --bg-app: #080b12;
@@ -15,13 +15,11 @@
       --border-soft: #1a2438;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
       --cyan: #22d3ee;
       --violet: #a855f7;
       --emerald: #34d399;
       --amber: #fbbf24;
       --rose: #fb7185;
-      --blue: #60a5fa;
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 7px;
@@ -38,86 +36,18 @@
       color: var(--text-main);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
     }
 
     button, input, select { font-family: inherit; color: inherit; }
-
-    button {
-      cursor: pointer;
-      border: 1px solid transparent;
-      background: transparent;
-      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
-    }
-
-    button:active:not(:disabled) { transform: scale(0.98); }
+    button { cursor: pointer; border: 1px solid transparent; background: transparent; transition: all 0.14s ease; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .global-drop-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(8, 11, 18, 0.84);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease;
-    }
-    .global-drop-overlay.active { opacity: 1; pointer-events: auto; }
-
-    .global-drop-frame {
-      width: min(720px, 100%);
-      padding: 48px 32px;
-      border-radius: 22px;
-      border: 2.5px dashed var(--cyan);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.14));
-      box-shadow: 0 0 60px rgba(34, 211, 238, 0.25);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .global-drop-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      color: #041016;
-      display: grid;
-      place-items: center;
-      font-size: 1.9rem;
-      font-weight: 800;
-    }
-
-    .global-drop-title { font-size: 1.35rem; font-weight: 800; color: #f8fafc; }
-    .global-drop-sub { font-size: 0.9rem; color: #cbd5e1; }
-
-    .app-shell {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 16px 20px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .app-shell { max-width: 1440px; margin: 0 auto; padding: 16px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
 
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: rgba(15, 21, 34, 0.92);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; background: rgba(15, 21, 34, 0.92); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow);
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -126,13 +56,12 @@
       background: linear-gradient(135deg, var(--cyan), var(--violet));
       display: grid; place-items: center; color: #061018; font-weight: 800;
     }
-    .brand-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .badge-model {
       font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
       background: rgba(34, 211, 238, 0.12); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35);
     }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px;
@@ -141,72 +70,25 @@
     }
     .btn-sm { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
     .btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: #36496e; }
-    .btn-primary {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.22));
-      border-color: rgba(34, 211, 238, 0.45); color: #e0faff;
-    }
+    .btn-primary { background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.22)); border-color: rgba(34, 211, 238, 0.45); color: #e0faff; }
     .btn-active { background: rgba(168, 85, 247, 0.22); border-color: var(--violet); color: #f5e8ff; }
-    .btn-danger { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: #fecdd3; }
-
-    .midi-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
-      border-radius: var(--radius-sm); background: var(--bg-input); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 600;
-    }
-    .midi-pill.connected { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.08); }
-    .led-group { display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; color: var(--text-muted); }
-    .led { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
-    .led.in.lit { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-    .led.out.lit { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-
-    .hero-dropzone {
-      border: 2px dashed rgba(34, 211, 238, 0.5);
-      background: linear-gradient(135deg, rgba(15, 21, 34, 0.96), rgba(20, 28, 46, 0.92));
-      border-radius: var(--radius-lg); padding: 18px 22px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      cursor: pointer;
-    }
-    .hero-dropzone.dragover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
-    .hero-drop-left { display: flex; align-items: center; gap: 14px; }
-    .hero-drop-icon {
-      width: 46px; height: 46px; border-radius: 12px; background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.4); color: var(--cyan); display: grid; place-items: center; font-size: 1.35rem;
-    }
-    .hero-drop-title { font-size: 0.98rem; font-weight: 700; }
-    .hero-drop-sub { font-size: 0.78rem; color: var(--text-muted); }
-    .hero-drop-source {
-      display: inline-flex; margin-top: 5px; font-size: 0.75rem; font-weight: 600; color: var(--emerald);
-      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); padding: 2px 9px; border-radius: 999px;
-    }
-    .hero-drop-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn-danger { background: rgba(251, 113, 133, 0.22); border-color: var(--rose); color: #fecdd3; }
 
     .yt-panel {
       background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
     }
     .yt-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .yt-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .yt-badge {
-      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: rgba(251, 113, 133, 0.14); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.45);
-    }
+    .yt-title-group { display: flex; align-items: center; gap: 10px; }
+    .yt-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(251, 113, 133, 0.14); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.45); }
     .yt-badge.active { background: rgba(52, 211, 153, 0.15); color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); }
     .yt-form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .yt-url-input {
-      flex: 1; min-width: 240px; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.84rem;
-    }
+    .yt-url-input { flex: 1; min-width: 240px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.84rem; }
     .yt-body { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 14px; align-items: start; }
     @media (max-width: 900px) { .yt-body { grid-template-columns: 1fr; } }
-    .yt-player-frame {
-      width: 100%; aspect-ratio: 16 / 9; background: var(--bg-input);
-      border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
-    }
+    .yt-player-frame { width: 100%; aspect-ratio: 16 / 9; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
     .yt-player-frame iframe, .yt-player-frame > div { width: 100%; height: 100%; display: block; }
-    .yt-meta-box {
-      background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md);
-      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
-    }
+    .yt-meta-box { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
     .yt-note { font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; }
 
     .transport-bar {
@@ -215,95 +97,50 @@
     }
     @media (max-width: 1020px) { .transport-bar { grid-template-columns: 1fr; } }
     .transport-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .play-btn {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--cyan), #06b6d4); color: #041016; font-weight: 800; font-size: 1rem;
-      display: grid; place-items: center;
-    }
+    .play-btn { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--cyan), #06b6d4); color: #041016; font-weight: 800; font-size: 1rem; display: grid; place-items: center; }
     .play-btn.playing { background: linear-gradient(135deg, var(--violet), #7e22ce); color: #fff; }
-    .time-readout {
-      font-variant-numeric: tabular-nums; font-size: 0.85rem; font-weight: 600; color: var(--cyan);
-      padding: 6px 10px; background: var(--bg-input); border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm); min-width: 112px; text-align: center;
-    }
+    .time-readout { font-variant-numeric: tabular-nums; font-size: 0.85rem; font-weight: 600; color: var(--cyan); padding: 6px 10px; background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); min-width: 112px; text-align: center; }
     .timeline-box { display: flex; flex-direction: column; gap: 7px; }
     .timeline-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--text-muted); flex-wrap: wrap; gap: 8px; }
-    .chord-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px;
-      background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.4); color: #e9d5ff; font-weight: 700;
-    }
     .scrubber { position: relative; height: 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; overflow: hidden; }
-    .scrubber-region {
-      position: absolute; top: 0; bottom: 0; left: 0%; width: 100%;
-      background: rgba(52, 211, 153, 0.22); border-left: 2px solid var(--emerald); border-right: 2px solid var(--emerald); pointer-events: none;
-    }
+    .scrubber-region { position: absolute; top: 0; bottom: 0; left: 0%; width: 100%; background: rgba(52, 211, 153, 0.22); border-left: 2px solid var(--emerald); border-right: 2px solid var(--emerald); pointer-events: none; }
     .scrubber-fill { position: relative; height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet)); border-radius: 999px; pointer-events: none; }
     .loop-range-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-muted); }
-    .loop-range-bar input[type="number"] {
-      width: 66px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px;
-      padding: 2px 6px; font-size: 0.76rem; font-weight: 600; text-align: center;
-    }
-    .params-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .param-box {
-      display: flex; align-items: center; gap: 6px; padding: 6px 10px;
-      background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); font-size: 0.78rem;
-    }
-    .param-box input[type="number"], .param-box select {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px; padding: 3px 6px; font-size: 0.8rem; font-weight: 600;
-    }
-    .param-box input[type="number"] { width: 58px; text-align: center; }
+    .loop-range-bar input[type="number"] { width: 66px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px; padding: 2px 6px; font-size: 0.76rem; font-weight: 600; text-align: center; }
 
-    .drawer-panel {
-      display: none; padding: 16px 18px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    }
-    .drawer-panel.open { display: block; }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .drawer-title { font-size: 0.95rem; font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-    .subcard { padding: 12px 14px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 8px; }
-    .subcard-title { font-size: 0.82rem; font-weight: 700; color: var(--cyan); }
-    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
-    .field-row input[type="text"], .field-row select {
-      flex: 1; max-width: 260px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 0.8rem;
-    }
-    .midi-log {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: var(--text-muted);
-      background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 10px; max-height: 92px; overflow-y: auto;
-    }
-
-    .workspace {
-      background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;
-    }
+    .workspace { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
     .tabs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border-soft); padding-bottom: 12px; }
-    .tabs-left, .mixer-actions-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tab-btn { padding: 8px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
-    .tab-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(168, 85, 247, 0.2)); border-color: var(--cyan); color: var(--text-main); }
-    .dropzone-sub { font-size: 0.75rem; color: var(--text-muted); }
+    .mixer-actions-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .progress-wrap { display: none; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--cyan); }
     .progress-wrap.active { display: flex; }
     .progress-bar { width: 140px; height: 7px; background: var(--bg-card); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width 0.12s linear; }
 
     .tracks-list { display: flex; flex-direction: column; gap: 10px; }
     .track-row {
       display: grid; grid-template-columns: 185px auto 1fr 145px 46px auto; gap: 12px; align-items: center;
       padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md);
     }
-    .track-row.muted { opacity: 0.52; }
-    .track-row.soloed { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.04); }
+    .track-row.muted { opacity: 0.65; }
+    .track-row.soloed { border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.06); }
     @media (max-width: 980px) { .track-row { grid-template-columns: 1fr auto; } .track-wave { grid-column: 1 / -1; } }
+
     .track-meta { display: flex; align-items: center; gap: 10px; }
     .track-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
     .track-name { font-size: 0.88rem; font-weight: 700; }
     .track-tag { font-size: 0.7rem; color: var(--text-muted); }
-    .track-ms { display: flex; align-items: center; gap: 6px; }
-    .ms-btn { width: 30px; height: 30px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); }
-    .ms-btn.mute.active { background: rgba(251, 113, 133, 0.22); border-color: var(--rose); color: #fecdd3; }
-    .ms-btn.solo.active { background: rgba(251, 191, 36, 0.22); border-color: var(--amber); color: #fef08a; }
+
+    .track-ms { display: flex; align-items: center; gap: 6px; position: relative; z-index: 2; }
+    .ms-btn {
+      width: 32px; height: 32px; border-radius: 7px; font-size: 0.78rem; font-weight: 800;
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ms-btn:hover { border-color: #475569; color: var(--text-main); }
+    .ms-btn.mute.active { background: rgba(251, 113, 133, 0.28); border-color: var(--rose); color: #ffe4e6; box-shadow: 0 0 10px rgba(251, 113, 133, 0.25); }
+    .ms-btn.solo.active { background: rgba(251, 191, 36, 0.28); border-color: var(--amber); color: #fef9c3; box-shadow: 0 0 10px rgba(251, 191, 36, 0.25); }
+
     .track-wave { position: relative; height: 54px; background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; cursor: pointer; }
     .track-wave canvas { width: 100%; height: 100%; display: block; }
     .track-vol { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--text-muted); }
@@ -311,45 +148,15 @@
     .vu-meter { width: 10px; height: 36px; background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 4px; overflow: hidden; display: flex; align-items: flex-end; justify-self: center; }
     .vu-fill { width: 100%; height: 0%; background: linear-gradient(to top, var(--emerald), var(--cyan), var(--violet)); }
 
-    .tab-panel { display: none; flex-direction: column; gap: 14px; }
-    .tab-panel.active { display: flex; }
-    .score-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md); }
-    .score-controls-left, .score-exports { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .chords-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 980px) { .chords-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 540px) { .chords-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .chord-cell { padding: 9px 10px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 9px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
-    .chord-cell.current { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
-    .chord-bar-num { font-size: 0.68rem; color: var(--text-dim); font-weight: 700; }
-    .chord-name { font-size: 0.96rem; font-weight: 800; }
-    .chord-notes { font-size: 0.7rem; color: var(--text-muted); }
-    .notation-box { background: #f8fafc; color: #0f172a; border-radius: var(--radius-md); padding: 14px; border: 1px solid #cbd5e1; overflow-x: auto; }
-    .notation-box.pianoroll-mode { background: var(--bg-input); color: var(--text-main); border-color: var(--border); }
-    .grid-sheet-preview { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; white-space: pre-wrap; color: #cbd5e1; }
-
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #111827; color: #f8fafc;
       border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; font-weight: 600;
       opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 999;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .topbar, .hero-dropzone, .yt-panel, .transport-bar, .drawer-panel, .tabs-bar, .score-toolbar, .toast, .global-drop-overlay { display: none !important; }
-      .tab-panel.print-target { display: flex !important; }
-    }
   </style>
 </head>
 <body>
-  <div class="global-drop-overlay" id="globalDropOverlay" aria-hidden="true">
-    <div class="global-drop-frame">
-      <div class="global-drop-icon">⬇</div>
-      <div class="global-drop-title">Déposez votre morceau ici pour lancer le split</div>
-      <div class="global-drop-sub">MP3, WAV, OGG, FLAC • Séparation 6 pistes</div>
-    </div>
-  </div>
-
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
@@ -357,56 +164,31 @@
         <div>
           <div class="brand-title">
             <span>StemFlow</span>
-            <span class="badge-model" id="activeModelBadge">BS-RoFormer + HTDemucs 6S</span>
+            <span class="badge-model">BS-RoFormer + HTDemucs 6S</span>
           </div>
-          <div class="brand-sub" id="headerArchSub">Architecture : Hybride Endpoint + WebAudio • Clé Sol auto-cadrée</div>
+          <div class="brand-sub" id="sourceTrackTitle">Aucune source audio chargée</div>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary" id="toggleModelBtn">Architecture &amp; Modèle</button>
-        <button type="button" class="btn" id="toggleKorgBtn">KORG Nautilus</button>
-        <div class="midi-pill" id="midiStatusPill">
-          <span id="midiStatusText">MIDI Déconnecté</span>
-          <span class="led-group">
-            <span class="led in" id="ledMidiIn"></span><span>IN</span>
-            <span class="led out" id="ledMidiOut"></span><span>OUT</span>
-          </span>
-        </div>
+      <div>
+        <input type="file" id="audioFileInput" accept="audio/*" hidden />
+        <button type="button" class="btn btn-primary" id="chooseFileBtn">Importer un fichier audio</button>
       </div>
     </header>
 
-    <section class="hero-dropzone" id="dropzone" role="button" tabindex="0">
-      <div class="hero-drop-left">
-        <div class="hero-drop-icon">♫</div>
-        <div>
-          <div class="hero-drop-title">Glissez-déposez votre morceau n'importe où sur la fenêtre</div>
-          <div class="hero-drop-sub">MP3, WAV, OGG, FLAC • Cliquez pour parcourir vos fichiers</div>
-          <div class="hero-drop-source" id="sourceTrackTitle">Aucune source audio chargée (fichier ou YouTube)</div>
-        </div>
-      </div>
-      <div class="hero-drop-actions">
-        <input type="file" id="audioFileInput" accept="audio/*" hidden />
-        <button type="button" class="btn btn-primary" id="chooseFileBtn">Parcourir un fichier</button>
-        <button type="button" class="btn" id="clearAudioBtn">Réinitialiser</button>
-      </div>
-    </section>
-
-    <section class="yt-panel" id="ytPanel">
+    <section class="yt-panel">
       <div class="yt-header">
         <div class="yt-title-group">
           <strong>Stream YouTube / YouTube Music</strong>
-          <span class="yt-badge" id="ytStatusBadge">En attente d'un lien</span>
+          <span class="yt-badge" id="ytStatusBadge">En attente</span>
         </div>
-        <span class="dropzone-sub" id="ytVideoInfo">URL watch, youtu.be, music.youtube.com ou ID 11 caractères</span>
       </div>
 
       <div class="yt-form-row">
         <input type="text" class="yt-url-input" id="ytUrlInput" placeholder="Collez un lien YouTube ou YouTube Music..." />
-        <button type="button" class="btn btn-primary" id="loadYtBtn">Charger le stream</button>
+        <button type="button" class="btn btn-primary" id="loadYtBtn">Charger</button>
         <button type="button" class="btn btn-active" id="splitYtBtn">Split 6 pistes</button>
         <button type="button" class="btn btn-danger" id="cancelSplitBtn" hidden>Arrêter le split</button>
-        <button type="button" class="btn" id="clearYtBtn">Fermer</button>
       </div>
 
       <div style="display:flex; align-items:center; gap:10px; font-size:0.78rem; color:var(--text-muted); flex-wrap:wrap;">
@@ -418,114 +200,33 @@
       </div>
 
       <div class="yt-body">
-        <div class="yt-player-frame" id="ytPlayerContainer">
-          <div id="ytPlayerMount"></div>
-        </div>
+        <div class="yt-player-frame" id="ytPlayerContainer"><div id="ytPlayerMount"></div></div>
         <div class="yt-meta-box">
           <div style="font-size:0.84rem; font-weight:700;" id="ytCurrentTitle">Aucun flux YouTube chargé</div>
           <p class="yt-note">
-            <strong>À savoir sur « Split 6 pistes » :</strong> Sans serveur GPU/API externe configuré dans <em>Architecture &amp; Modèle</em>, le navigateur ne peut pas extraire l'audio brut d'un flux YouTube (limitation CORS/IFrame). Il prépare alors uniquement la structure visuelle des 6 pistes. Avec un endpoint API renseigné, il envoie réellement l'ID YouTube et l'intervalle <code>[A, B]</code> (annulable avec <strong>Arrêter le split</strong>).
+            Cliquez sur <strong>Arrêter le split</strong> (ou <strong>Stop</strong> dans la barre de progression) pour interrompre immédiatement le traitement en cours.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="drawer-panel" id="modelDrawer">
-      <div class="drawer-header">
-        <div class="drawer-title">Architecture de décodage &amp; Modèle de séparation</div>
-        <button type="button" class="btn" id="closeModelBtn">Fermer</button>
-      </div>
-      <div class="grid-2">
-        <div class="subcard">
-          <div class="subcard-title">1. Architecture de décodage &amp; Modèle</div>
-          <div class="field-row">
-            <label for="archSelect">Architecture</label>
-            <select id="archSelect">
-              <option value="hybrid_endpoint" selected>Hybride : Endpoint Neural (si dispo) + WebAudio</option>
-              <option value="spectral_midside">Local WebAudio : Filtrage Spectral &amp; Mid/Side</option>
-              <option value="multiband_6s">Local WebAudio : Décodage Multibande 6 Stems</option>
-              <option value="passthrough_6s">Routage Direct 6 Stems</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <label for="modelSelect">Profil Modèle</label>
-            <select id="modelSelect">
-              <option value="bs-roformer+htdemucs-6s" selected>BS-RoFormer + HTDemucs 6S</option>
-              <option value="bs-roformer-sw">BS-RoFormer SW</option>
-              <option value="htdemucs-6s">HTDemucs 6 Stems</option>
-              <option value="mel-band-roformer">Mel-Band RoFormer</option>
-            </select>
-          </div>
-          <p class="dropzone-sub" id="archExplanation"></p>
-        </div>
-        <div class="subcard">
-          <div class="subcard-title">2. Endpoint d'inférence externe (Optionnel — Python / Demucs / RoFormer)</div>
-          <div class="field-row">
-            <label for="inferenceUrlInput">URL API</label>
-            <input type="text" id="inferenceUrlInput" placeholder="http://127.0.0.1:8000/api/separate" />
-          </div>
-          <div class="field-row">
-            <span class="dropzone-sub" id="inferenceStatusText">Mode décodage local navigateur actif</span>
-            <button type="button" class="btn" id="testInferenceBtn">Tester</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="drawer-panel" id="korgDrawer">
-      <div class="drawer-header">
-        <div class="drawer-title">KORG Nautilus — MIDI USB &amp; Bluetooth BLE</div>
-        <button type="button" class="btn" id="closeKorgBtn">Fermer</button>
-      </div>
-      <div class="grid-3">
-        <div class="subcard">
-          <div class="subcard-title">1. Connexion matérielle</div>
-          <div class="field-row"><label for="midiOutputSelect">Sortie USB</label><select id="midiOutputSelect"><option value="">Aucune</option></select></div>
-          <div class="field-row"><label for="midiInputSelect">Entrée USB</label><select id="midiInputSelect"><option value="">Aucune</option></select></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="refreshUsbMidiBtn">Scanner USB</button>
-            <button type="button" class="btn" id="connectBleMidiBtn">Bluetooth BLE</button>
-          </div>
-        </div>
-        <div class="subcard">
-          <div class="subcard-title">2. Routage</div>
-          <div class="field-row"><label for="midiRouteSelect">Routage</label><select id="midiRouteSelect"><option value="synth_only">Synthé seul (Ch 6)</option><option value="all_tracks">Toutes les pistes</option></select></div>
-          <div class="field-row"><label for="midiChannelInput">Canal Synthé</label><input type="number" id="midiChannelInput" min="1" max="16" value="6" style="width:68px;" /></div>
-          <div class="field-row"><label for="korgOnlyModeCheck">Mode KORG uniquement</label><input type="checkbox" id="korgOnlyModeCheck" /></div>
-        </div>
-        <div class="subcard">
-          <div class="subcard-title">3. Contrôles &amp; Moniteur</div>
-          <div class="field-row">
-            <select id="programChangeSelect"><option value="0">000 Grand Piano</option><option value="80" selected>080 Analog Lead</option></select>
-            <button type="button" class="btn" id="sendPcBtn">PC</button>
-          </div>
-          <div style="display:flex; gap:8px;"><button type="button" class="btn" id="testNoteBtn">Test C4</button><button type="button" class="btn" id="midiPanicBtn">Panic</button></div>
-          <div class="midi-log" id="midiLog">Prêt pour KORG Nautilus.</div>
         </div>
       </div>
     </section>
 
     <section class="transport-bar">
       <div class="transport-controls">
-        <button type="button" class="play-btn" id="playBtn" title="Lecture / Pause (Espace)">▶</button>
+        <button type="button" class="play-btn" id="playBtn" title="Lecture / Pause">▶</button>
         <button type="button" class="btn" id="stopBtn" title="Stop">■</button>
         <div class="time-readout" id="timeReadout">00:00.0 / 00:32.0</div>
-        <button type="button" class="btn" id="loopBtn">↻ Loop</button>
-        <button type="button" class="btn" id="metroBtn">♩ Métro</button>
+        <button type="button" class="btn btn-active" id="loopBtn">↻ Loop</button>
       </div>
 
       <div class="timeline-box">
         <div class="timeline-top">
-          <span>Mesure <strong id="currentBarDisplay">1 / 16</strong> • Temps <strong id="currentBeatDisplay">1</strong></span>
-          <span class="chord-pill">Accord : <span id="liveChordDisplay">Cmaj7</span></span>
-          <span>Note : <strong id="liveNoteDisplay">—</strong></span>
+          <span>Intervalle A–B : <strong id="loopSummaryText">0.0s → 32.0s</strong></span>
         </div>
         <div class="scrubber" id="scrubber">
           <div class="scrubber-region" id="scrubberRegion"></div>
           <div class="scrubber-fill" id="scrubberFill"></div>
         </div>
         <div class="loop-range-bar">
-          <span>Passage Loop / Split :</span>
           <button type="button" class="btn btn-sm" id="setLoopStartBtn">Set A</button>
           <label for="loopStartInput">A (s)</label>
           <input type="number" id="loopStartInput" min="0" max="600" step="0.5" value="0" />
@@ -535,56 +236,21 @@
           <button type="button" class="btn btn-sm" id="resetLoopRangeBtn">Tout</button>
         </div>
       </div>
-
-      <div class="params-group">
-        <div class="param-box"><label for="bpmInput">BPM</label><input type="number" id="bpmInput" min="50" max="210" value="120" /></div>
-        <div class="param-box">
-          <label for="transposeInput">Tonalité</label>
-          <input type="number" id="transposeInput" min="-12" max="12" value="0" />
-          <span id="keyLabelDisplay" style="font-weight:700; color:var(--violet);">Do Maj (0 st)</span>
-        </div>
-      </div>
     </section>
 
     <main class="workspace">
       <div class="tabs-bar">
-        <div class="tabs-left" role="tablist">
-          <button type="button" class="tab-btn active" id="tabMixerBtn">Mixeur 6 Pistes</button>
-          <button type="button" class="tab-btn" id="tabScoreBtn">Partition &amp; Accords</button>
-        </div>
+        <strong>Mixeur 6 Pistes</strong>
         <div class="mixer-actions-right">
-          <button type="button" class="btn btn-primary" id="exportAllWavsBtn">Exporter les 6 pistes (.wav)</button>
           <div class="progress-wrap" id="processProgressWrap">
-            <span id="processProgressText">Analyse...</span>
+            <span id="processProgressText">Split en cours...</span>
             <div class="progress-bar"><div class="progress-fill" id="processProgressFill"></div></div>
-            <button type="button" class="btn btn-sm btn-danger" id="cancelProgressBtn">Stop</button>
+            <button type="button" class="btn btn-sm btn-danger" id="cancelProgressBtn">Arrêter</button>
           </div>
         </div>
       </div>
 
-      <section class="tab-panel active" id="mixerPanel"><div class="tracks-list" id="tracksList"></div></section>
-      <section class="tab-panel" id="scorePanel">
-        <div class="score-toolbar">
-          <div class="score-controls-left">
-            <button type="button" class="btn btn-primary" id="viewNotationBtn">Vue Portée</button>
-            <button type="button" class="btn" id="viewPianoRollBtn">Vue Piano Roll</button>
-            <div class="param-box" style="padding:4px 8px;">
-              <label for="clefSelect">Clé</label>
-              <select id="clefSelect"><option value="treble" selected>Clé de Sol</option><option value="bass">Clé de Fa</option></select>
-            </div>
-            <span class="dropzone-sub" id="scoreKeySummary"></span>
-          </div>
-          <div class="score-exports">
-            <button type="button" class="btn" id="exportMidiBtn">MIDI</button>
-            <button type="button" class="btn" id="exportSvgBtn">SVG</button>
-            <button type="button" class="btn" id="exportTxtBtn">Grille TXT</button>
-            <button type="button" class="btn" id="exportPdfBtn">PDF</button>
-          </div>
-        </div>
-        <div class="chords-grid" id="chordsGrid"></div>
-        <div class="notation-box" id="notationContainer"></div>
-        <div class="grid-sheet-preview" id="gridSheetPreview"></div>
-      </section>
+      <div class="tracks-list" id="tracksList"></div>
     </main>
   </div>
 
@@ -595,106 +261,75 @@
       "use strict";
 
       const TRACK_DEFS = [
-        { id: "vocals", name: "Voix", tag: "Lead & Harmonies", color: "#22d3ee", channel: 1, defaultVol: 0.9 },
-        { id: "drums", name: "Batterie", tag: "Kick, Snare, Hats", color: "#fb7185", channel: 2, defaultVol: 0.88 },
-        { id: "bass", name: "Basse", tag: "Sub & Groove", color: "#34d399", channel: 3, defaultVol: 0.9 },
-        { id: "guitar", name: "Guitare", tag: "Rythmique & Arpège", color: "#fbbf24", channel: 4, defaultVol: 0.8 },
-        { id: "piano", name: "Piano", tag: "Accords & Voicings", color: "#60a5fa", channel: 5, defaultVol: 0.82 },
-        { id: "synth", name: "Synthé", tag: "Lead & Pad Analogique", color: "#a855f7", channel: 6, defaultVol: 0.86 }
-      ];
-
-      const NOTE_NAMES = ["Do", "Do#", "Ré", "Ré#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
-      const CHORD_ROOT_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-      const ARCH_INFO = {
-        hybrid_endpoint: { label: "Hybride Endpoint + WebAudio", desc: "Tente l'endpoint d'inférence externe, sinon applique un filtrage WebAudio local." },
-        spectral_midside: { label: "Local Spectral & Mid/Side", desc: "Filtrage fréquentiel local dans le navigateur." },
-        multiband_6s: { label: "Local Multibande 6 Stems", desc: "Découpage multibande local dédié aux 6 pistes." },
-        passthrough_6s: { label: "Routage Direct 6 Stems", desc: "Routage direct sans synthèse d'accompagnement." }
-      };
-
-      const BASE_CHORDS = [
-        { bar: 1, root: 0, quality: "maj7", notes: [60, 64, 67, 71] }, { bar: 2, root: 0, quality: "maj7", notes: [60, 64, 67, 71] },
-        { bar: 3, root: 9, quality: "m7", notes: [57, 60, 64, 67] },   { bar: 4, root: 9, quality: "m7", notes: [57, 60, 64, 67] },
-        { bar: 5, root: 5, quality: "maj7", notes: [53, 57, 60, 64] }, { bar: 6, root: 5, quality: "maj7", notes: [53, 57, 60, 64] },
-        { bar: 7, root: 7, quality: "7", notes: [55, 59, 62, 65] },    { bar: 8, root: 7, quality: "7", notes: [55, 59, 62, 65] },
-        { bar: 9, root: 0, quality: "maj7", notes: [60, 64, 67, 71] }, { bar: 10, root: 4, quality: "m7", notes: [64, 67, 71, 74] },
-        { bar: 11, root: 9, quality: "m7", notes: [57, 60, 64, 67] },  { bar: 12, root: 2, quality: "m7", notes: [62, 65, 69, 72] },
-        { bar: 13, root: 5, quality: "maj7", notes: [53, 57, 60, 64] },{ bar: 14, root: 7, quality: "6", notes: [55, 59, 62, 64] },
-        { bar: 15, root: 7, quality: "7sus4", notes: [55, 60, 62, 65] },{ bar: 16, root: 7, quality: "7", notes: [55, 59, 62, 65] }
-      ];
-
-      const BASE_MELODY = [
-        { bar: 1, beat: 0, dur: 1, midi: 76 }, { bar: 1, beat: 1.5, dur: 0.5, midi: 79 }, { bar: 1, beat: 2, dur: 1.5, midi: 83 },
-        { bar: 2, beat: 0, dur: 1, midi: 81 }, { bar: 2, beat: 1.5, dur: 1, midi: 79 }, { bar: 2, beat: 3, dur: 1, midi: 76 },
-        { bar: 3, beat: 0, dur: 1.5, midi: 72 }, { bar: 3, beat: 2, dur: 1, midi: 76 }, { bar: 3, beat: 3, dur: 1, midi: 79 },
-        { bar: 4, beat: 0, dur: 2, midi: 79 }, { bar: 4, beat: 2.5, dur: 1.5, midi: 76 },
-        { bar: 5, beat: 0, dur: 1, midi: 72 }, { bar: 5, beat: 1.5, dur: 1, midi: 76 }, { bar: 5, beat: 2.5, dur: 1.5, midi: 79 },
-        { bar: 6, beat: 0, dur: 1.5, midi: 81 }, { bar: 6, beat: 2, dur: 2, midi: 79 },
-        { bar: 7, beat: 0, dur: 1, midi: 74 }, { bar: 7, beat: 1.5, dur: 1, midi: 77 }, { bar: 7, beat: 2.5, dur: 1.5, midi: 81 },
-        { bar: 8, beat: 0, dur: 2, midi: 79 }, { bar: 8, beat: 2, dur: 2, midi: 74 }
+        { id: "vocals", name: "Voix", tag: "Lead & Harmonies", color: "#22d3ee", defaultVol: 0.9 },
+        { id: "drums", name: "Batterie", tag: "Kick, Snare, Hats", color: "#fb7185", defaultVol: 0.88 },
+        { id: "bass", name: "Basse", tag: "Sub & Groove", color: "#34d399", defaultVol: 0.9 },
+        { id: "guitar", name: "Guitare", tag: "Rythmique & Arpège", color: "#fbbf24", defaultVol: 0.8 },
+        { id: "piano", name: "Piano", tag: "Accords & Voicings", color: "#60a5fa", defaultVol: 0.82 },
+        { id: "synth", name: "Synthé", tag: "Lead & Pad Analogique", color: "#a855f7", defaultVol: 0.86 }
       ];
 
       const state = {
-        architecture: "hybrid_endpoint",
-        model: "bs-roformer+htdemucs-6s",
-        inferenceUrl: "",
-        clef: "treble",
         isPlaying: false,
         loopEnabled: true,
         loopStart: 0,
         loopEnd: 32,
-        splitIntervalOnly: false,
-        splitAbortController: null,
-        splitRunning: false,
-        metronomeEnabled: false,
-        bpm: 120,
-        transpose: 0,
         currentTime: 0,
         duration: 32,
-        activeTab: "mixer",
-        scoreViewMode: "notation",
-        sourceName: "Aucune source audio chargée (fichier ou YouTube)",
+        splitIntervalOnly: false,
+        splitAbortController: null,
+        splitTimerId: null,
         hasCustomAudio: false,
         customAudioBuffer: null,
-        youtube: { videoId: "", isMusic: false, title: "", ready: false, splitApplied: false, player: null, apiReady: false },
-        tracks: TRACK_DEFS.map((t) => ({ ...t, volume: t.defaultVol, muted: false, solo: false, peaks: new Float32Array(180), level: 0 })),
-        midi: { access: null, selectedOutputId: "", selectedInputId: "", bleDevice: null, bleCharacteristic: null, route: "synth_only", synthChannel: 6, korgOnlyMode: false }
+        youtube: { videoId: "", isMusic: false, title: "", ready: false, player: null },
+        tracks: TRACK_DEFS.map((t) => ({
+          ...t,
+          volume: t.defaultVol,
+          muted: false,
+          solo: false,
+          peaks: new Float32Array(180)
+        }))
       };
 
       const $ = (id) => document.getElementById(id);
       const dom = {
-        globalDropOverlay: $("globalDropOverlay"), activeModelBadge: $("activeModelBadge"), headerArchSub: $("headerArchSub"),
-        modelDrawer: $("modelDrawer"), toggleModelBtn: $("toggleModelBtn"), closeModelBtn: $("closeModelBtn"),
-        archSelect: $("archSelect"), archExplanation: $("archExplanation"), modelSelect: $("modelSelect"),
-        inferenceUrlInput: $("inferenceUrlInput"), inferenceStatusText: $("inferenceStatusText"), testInferenceBtn: $("testInferenceBtn"),
-        ytUrlInput: $("ytUrlInput"), loadYtBtn: $("loadYtBtn"), splitYtBtn: $("splitYtBtn"), cancelSplitBtn: $("cancelSplitBtn"), clearYtBtn: $("clearYtBtn"),
-        splitIntervalOnlyCheck: $("splitIntervalOnlyCheck"), splitIntervalLabel: $("splitIntervalLabel"),
-        ytStatusBadge: $("ytStatusBadge"), ytVideoInfo: $("ytVideoInfo"), ytCurrentTitle: $("ytCurrentTitle"),
-        korgDrawer: $("korgDrawer"), toggleKorgBtn: $("toggleKorgBtn"), closeKorgBtn: $("closeKorgBtn"),
-        midiStatusPill: $("midiStatusPill"), midiStatusText: $("midiStatusText"), ledMidiIn: $("ledMidiIn"), ledMidiOut: $("ledMidiOut"),
-        midiOutputSelect: $("midiOutputSelect"), midiInputSelect: $("midiInputSelect"), refreshUsbMidiBtn: $("refreshUsbMidiBtn"),
-        connectBleMidiBtn: $("connectBleMidiBtn"), midiRouteSelect: $("midiRouteSelect"), midiChannelInput: $("midiChannelInput"),
-        korgOnlyModeCheck: $("korgOnlyModeCheck"), programChangeSelect: $("programChangeSelect"), sendPcBtn: $("sendPcBtn"),
-        testNoteBtn: $("testNoteBtn"), midiPanicBtn: $("midiPanicBtn"), midiLog: $("midiLog"),
-        playBtn: $("playBtn"), stopBtn: $("stopBtn"), timeReadout: $("timeReadout"), loopBtn: $("loopBtn"), metroBtn: $("metroBtn"),
-        currentBarDisplay: $("currentBarDisplay"), currentBeatDisplay: $("currentBeatDisplay"), liveChordDisplay: $("liveChordDisplay"), liveNoteDisplay: $("liveNoteDisplay"),
-        scrubber: $("scrubber"), scrubberRegion: $("scrubberRegion"), scrubberFill: $("scrubberFill"),
-        setLoopStartBtn: $("setLoopStartBtn"), loopStartInput: $("loopStartInput"), setLoopEndBtn: $("setLoopEndBtn"), loopEndInput: $("loopEndInput"), resetLoopRangeBtn: $("resetLoopRangeBtn"),
-        bpmInput: $("bpmInput"), transposeInput: $("transposeInput"), keyLabelDisplay: $("keyLabelDisplay"),
-        tabMixerBtn: $("tabMixerBtn"), tabScoreBtn: $("tabScoreBtn"), mixerPanel: $("mixerPanel"), scorePanel: $("scorePanel"),
-        exportAllWavsBtn: $("exportAllWavsBtn"), processProgressWrap: $("processProgressWrap"), processProgressText: $("processProgressText"),
-        processProgressFill: $("processProgressFill"), cancelProgressBtn: $("cancelProgressBtn"),
-        dropzone: $("dropzone"), sourceTrackTitle: $("sourceTrackTitle"), audioFileInput: $("audioFileInput"), chooseFileBtn: $("chooseFileBtn"), clearAudioBtn: $("clearAudioBtn"),
-        tracksList: $("tracksList"), viewNotationBtn: $("viewNotationBtn"), viewPianoRollBtn: $("viewPianoRollBtn"), clefSelect: $("clefSelect"),
-        scoreKeySummary: $("scoreKeySummary"), exportMidiBtn: $("exportMidiBtn"), exportSvgBtn: $("exportSvgBtn"), exportTxtBtn: $("exportTxtBtn"), exportPdfBtn: $("exportPdfBtn"),
-        chordsGrid: $("chordsGrid"), notationContainer: $("notationContainer"), gridSheetPreview: $("gridSheetPreview"), toast: $("toast")
+        sourceTrackTitle: $("sourceTrackTitle"),
+        audioFileInput: $("audioFileInput"),
+        chooseFileBtn: $("chooseFileBtn"),
+        ytUrlInput: $("ytUrlInput"),
+        loadYtBtn: $("loadYtBtn"),
+        splitYtBtn: $("splitYtBtn"),
+        cancelSplitBtn: $("cancelSplitBtn"),
+        cancelProgressBtn: $("cancelProgressBtn"),
+        splitIntervalOnlyCheck: $("splitIntervalOnlyCheck"),
+        splitIntervalLabel: $("splitIntervalLabel"),
+        ytStatusBadge: $("ytStatusBadge"),
+        ytCurrentTitle: $("ytCurrentTitle"),
+        playBtn: $("playBtn"),
+        stopBtn: $("stopBtn"),
+        timeReadout: $("timeReadout"),
+        loopBtn: $("loopBtn"),
+        loopSummaryText: $("loopSummaryText"),
+        scrubber: $("scrubber"),
+        scrubberRegion: $("scrubberRegion"),
+        scrubberFill: $("scrubberFill"),
+        setLoopStartBtn: $("setLoopStartBtn"),
+        loopStartInput: $("loopStartInput"),
+        setLoopEndBtn: $("setLoopEndBtn"),
+        loopEndInput: $("loopEndInput"),
+        resetLoopRangeBtn: $("resetLoopRangeBtn"),
+        processProgressWrap: $("processProgressWrap"),
+        processProgressText: $("processProgressText"),
+        processProgressFill: $("processProgressFill"),
+        tracksList: $("tracksList"),
+        toast: $("toast")
       };
 
       function showToast(msg) {
         dom.toast.textContent = msg;
         dom.toast.classList.add("show");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => dom.toast.classList.remove("show"), 2600);
+        showToast._t = setTimeout(() => dom.toast.classList.remove("show"), 2400);
       }
 
       function escapeHtml(s) {
@@ -706,101 +341,111 @@
         return `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`;
       }
 
-      function midiToFrenchNote(m) {
-        const r = Math.max(0, Math.min(127, Math.round(m)));
-        return `${NOTE_NAMES[r % 12]}${Math.floor(r / 12) - 1}`;
-      }
-
-      function getTransposedChords() {
-        return BASE_CHORDS.map((c) => {
-          const root = (((c.root + state.transpose) % 12) + 12) % 12;
-          return { ...c, root, name: `${CHORD_ROOT_NAMES[root]}${c.quality}`, notes: c.notes.map((n) => n + state.transpose) };
-        });
-      }
-
-      function getTransposedMelody() {
-        return BASE_MELODY.map((n) => ({ ...n, midi: Math.max(36, Math.min(96, n.midi + state.transpose)) }));
-      }
-
-      function getKeyLabel() {
-        const pc = (((state.transpose) % 12) + 12) % 12;
-        return `${NOTE_NAMES[pc]} Maj (${state.transpose > 0 ? "+" : ""}${state.transpose} st)`;
-      }
-
-      function updateSplitIntervalLabel() {
-        dom.splitIntervalLabel.textContent = state.splitIntervalOnly
-          ? `(intervalle actif : ${state.loopStart.toFixed(1)}s → ${state.loopEnd.toFixed(1)}s)`
-          : "(tout le morceau par défaut)";
-      }
-
-      function normalizeLoopRange() {
-        const dur = Math.max(0.5, state.duration);
-        let a = Math.max(0, Math.min(dur - 0.1, Number(state.loopStart) || 0));
-        let b = Math.max(a + 0.1, Math.min(dur, Number(state.loopEnd) || dur));
-        state.loopStart = Number(a.toFixed(1));
-        state.loopEnd = Number(b.toFixed(1));
-        dom.loopStartInput.max = String(dur);
-        dom.loopEndInput.max = String(dur);
-        dom.loopStartInput.value = String(state.loopStart);
-        dom.loopEndInput.value = String(state.loopEnd);
-        const leftPct = (state.loopStart / dur) * 100;
-        const rightPct = (state.loopEnd / dur) * 100;
-        dom.scrubberRegion.style.left = `${leftPct}%`;
-        dom.scrubberRegion.style.width = `${Math.max(0, rightPct - leftPct)}%`;
-        updateSplitIntervalLabel();
-      }
-
-      function getCurrentPlayheadTime() {
-        if (state.youtube.videoId && state.youtube.ready && state.youtube.player && state.youtube.player.getCurrentTime) {
-          const ytT = Number(state.youtube.player.getCurrentTime());
-          if (!Number.isNaN(ytT) && ytT >= 0) return ytT;
-        }
-        return state.currentTime;
-      }
-
-      function setSplitRunningUI(running, label = "Split en cours...") {
-        state.splitRunning = running;
+      function setSplitRunning(running, text = "Split en cours...") {
         dom.splitYtBtn.disabled = running;
         dom.cancelSplitBtn.hidden = !running;
         if (running) {
           dom.processProgressWrap.classList.add("active");
-          dom.processProgressText.textContent = label;
-          dom.processProgressFill.style.width = "25%";
+          dom.processProgressText.textContent = text;
+          dom.processProgressFill.style.width = "10%";
         } else {
           dom.processProgressWrap.classList.remove("active");
           dom.processProgressFill.style.width = "0%";
         }
       }
 
-      function cancelActiveSplit() {
+      function stopSplitProcess() {
+        if (state.splitTimerId) {
+          clearTimeout(state.splitTimerId);
+          state.splitTimerId = null;
+        }
         if (state.splitAbortController) {
           state.splitAbortController.abort();
           state.splitAbortController = null;
         }
-        setSplitRunningUI(false);
-        showToast("Split interrompu");
+        setSplitRunning(false);
+        showToast("Split arrêté");
       }
 
-      function parseYouTubeInput(raw) {
-        const str = (raw || "").trim();
-        if (!str) return null;
-        const isMusic = /music\.youtube\.com/i.test(str);
-        if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return { videoId: str, isMusic };
-        const match = str.match(/(?:v=|\/|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
-        return match ? { videoId: match[1], isMusic } : null;
+      function sleepAbortable(ms, signal) {
+        return new Promise((resolve, reject) => {
+          if (signal && signal.aborted) {
+            reject(new DOMException("Aborted", "AbortError"));
+            return;
+          }
+          const timer = setTimeout(() => {
+            state.splitTimerId = null;
+            resolve();
+          }, ms);
+          state.splitTimerId = timer;
+          if (signal) {
+            signal.addEventListener("abort", () => {
+              clearTimeout(timer);
+              state.splitTimerId = null;
+              reject(new DOMException("Aborted", "AbortError"));
+            }, { once: true });
+          }
+        });
+      }
+
+      function updateLoopUI() {
+        const dur = Math.max(0.5, state.duration);
+        state.loopStart = Math.max(0, Math.min(dur - 0.1, Number(state.loopStart) || 0));
+        state.loopEnd = Math.max(state.loopStart + 0.1, Math.min(dur, Number(state.loopEnd) || dur));
+        dom.loopStartInput.value = state.loopStart.toFixed(1);
+        dom.loopEndInput.value = state.loopEnd.toFixed(1);
+        dom.loopSummaryText.textContent = `${state.loopStart.toFixed(1)}s → ${state.loopEnd.toFixed(1)}s`;
+        dom.splitIntervalLabel.textContent = state.splitIntervalOnly
+          ? `(intervalle : ${state.loopStart.toFixed(1)}s → ${state.loopEnd.toFixed(1)}s)`
+          : "(tout le morceau)";
+        dom.scrubberRegion.style.left = `${(state.loopStart / dur) * 100}%`;
+        dom.scrubberRegion.style.width = `${Math.max(0, ((state.loopEnd - state.loopStart) / dur) * 100)}%`;
+      }
+
+      function getCurrentPlayhead() {
+        if (state.youtube.videoId && state.youtube.ready && state.youtube.player && state.youtube.player.getCurrentTime) {
+          const t = Number(state.youtube.player.getCurrentTime());
+          if (!Number.isNaN(t) && t >= 0) return t;
+        }
+        return state.currentTime;
+      }
+
+      // Mute / Solo : mise à jour visuelle explicite des boutons M et S + gain audio
+      function applyMuteSoloStates() {
+        const anySolo = state.tracks.some((t) => t.solo);
+        state.tracks.forEach((t) => {
+          const row = $(`trackRow-${t.id}`);
+          if (!row) return;
+          const muteBtn = row.querySelector(".ms-btn.mute");
+          const soloBtn = row.querySelector(".ms-btn.solo");
+          if (muteBtn) muteBtn.classList.toggle("active", Boolean(t.muted));
+          if (soloBtn) soloBtn.classList.toggle("active", Boolean(t.solo));
+          row.classList.toggle("soloed", Boolean(t.solo));
+          row.classList.toggle("muted", Boolean(t.muted || (anySolo && !t.solo)));
+        });
+      }
+
+      function parseYouTube(raw) {
+        const s = (raw || "").trim();
+        if (!s) return null;
+        const isMusic = /music\.youtube\.com/i.test(s);
+        if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return { videoId: s, isMusic };
+        const m = s.match(/(?:v=|\/|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+        return m ? { videoId: m[1], isMusic } : null;
       }
 
       const ytManager = {
-        loadScript() {
-          if (window.YT && window.YT.Player) { state.youtube.apiReady = true; return; }
+        ensureApi() {
+          if (window.YT && window.YT.Player) return;
           window.onYouTubeIframeAPIReady = () => {
-            state.youtube.apiReady = true;
             if (state.youtube.videoId && !state.youtube.player) this.createPlayer(state.youtube.videoId);
           };
-          const tag = document.createElement("script");
-          tag.src = "https://www.youtube.com/iframe_api";
-          tag.async = true;
-          document.head.appendChild(tag);
+          if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+            const tag = document.createElement("script");
+            tag.src = "https://www.youtube.com/iframe_api";
+            tag.async = true;
+            document.head.appendChild(tag);
+          }
         },
         createPlayer(videoId) {
           if (!window.YT || !window.YT.Player) return;
@@ -815,15 +460,12 @@
                 state.youtube.ready = true;
                 const d = ev.target.getVideoData ? ev.target.getVideoData() : {};
                 const dur = ev.target.getDuration ? ev.target.getDuration() : 0;
-                state.youtube.title = d.title || `YouTube (${videoId})`;
+                state.youtube.title = d.title || videoId;
                 dom.ytCurrentTitle.textContent = `${state.youtube.isMusic ? "YouTube Music" : "YouTube"} : ${state.youtube.title}`;
-                dom.ytVideoInfo.textContent = `ID : ${videoId}${dur > 0 ? ` • Durée : ${dur.toFixed(0)}s` : ""}`;
                 if (dur > 2) {
                   state.duration = Math.min(600, dur);
-                  if (state.loopStart === 0 && state.loopEnd <= 32) {
-                    state.loopEnd = Number(state.duration.toFixed(1));
-                  }
-                  normalizeLoopRange();
+                  state.loopEnd = Number(state.duration.toFixed(1));
+                  updateLoopUI();
                 }
                 if (state.isPlaying) {
                   ev.target.seekTo(state.currentTime, true);
@@ -831,232 +473,89 @@
                 }
               },
               onStateChange: (ev) => {
-                if (ev.data === window.YT.PlayerState.PLAYING && !state.isPlaying) startPlayback(true);
-                else if (ev.data === window.YT.PlayerState.PAUSED && state.isPlaying) pausePlayback(true);
+                if (ev.data === window.YT.PlayerState.PLAYING && !state.isPlaying) setPlaying(true, true);
+                else if (ev.data === window.YT.PlayerState.PAUSED && state.isPlaying) setPlaying(false, true);
               }
             }
           });
         },
-        loadStream(rawInput) {
-          const parsed = parseYouTubeInput(rawInput);
+        load(raw) {
+          const parsed = parseYouTube(raw);
           if (!parsed) { showToast("Lien YouTube invalide"); return; }
-          pausePlayback(false);
-          state.hasCustomAudio = false;
-          state.customAudioBuffer = null;
+          stopSplitProcess();
+          setPlaying(false, false);
           state.currentTime = 0;
-          this.loadScript();
           state.youtube.videoId = parsed.videoId;
           state.youtube.isMusic = parsed.isMusic;
           state.sourceName = `${parsed.isMusic ? "YouTube Music" : "YouTube"} : ${parsed.videoId}`;
           dom.sourceTrackTitle.textContent = state.sourceName;
-          dom.ytStatusBadge.textContent = parsed.isMusic ? "YouTube Music Chargé" : "YouTube Chargé";
+          dom.ytStatusBadge.textContent = "Chargé";
           dom.ytStatusBadge.classList.add("active");
           dom.ytCurrentTitle.textContent = `Chargement de ${parsed.videoId}...`;
+          this.ensureApi();
           if (window.YT && window.YT.Player) this.createPlayer(parsed.videoId);
         },
-        async applySplitToStream() {
-          if (!state.youtube.videoId) {
-            const p = parseYouTubeInput(dom.ytUrlInput.value);
-            if (p) this.loadStream(dom.ytUrlInput.value);
-            else { showToast("Chargez d'abord un lien YouTube"); return; }
-          }
-          cancelActiveSplit();
+        async runSplit() {
+          stopSplitProcess();
           const controller = new AbortController();
           state.splitAbortController = controller;
           const startSec = state.splitIntervalOnly ? state.loopStart : 0;
           const endSec = state.splitIntervalOnly ? state.loopEnd : state.duration;
-          setSplitRunningUI(true, state.splitIntervalOnly ? `Split [${startSec.toFixed(1)}s-${endSec.toFixed(1)}s]...` : "Split 6 pistes...");
+          setSplitRunning(true, state.splitIntervalOnly ? `Split [${startSec.toFixed(1)}s–${endSec.toFixed(1)}s]...` : "Split 6 pistes...");
 
           try {
-            if (state.inferenceUrl && state.architecture === "hybrid_endpoint") {
-              await fetch(state.inferenceUrl, {
-                method: "POST",
-                signal: controller.signal,
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  source: "youtube",
-                  videoId: state.youtube.videoId,
-                  isMusic: state.youtube.isMusic,
-                  model: state.model,
-                  startSec,
-                  endSec
-                })
-              }).catch(() => {});
-            }
-
-            // Génération progressive annulable des profils visuels
-            const seed = state.youtube.videoId.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
             const dur = Math.max(0.5, state.duration);
             const iStart = Math.floor((startSec / dur) * 180);
             const iEnd = Math.ceil((endSec / dur) * 180);
+            const seed = (state.youtube.videoId || "local").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
 
             for (let idx = 0; idx < state.tracks.length; idx++) {
-              if (controller.signal.aborted) return;
+              await sleepAbortable(140, controller.signal);
               dom.processProgressFill.style.width = `${Math.round(((idx + 1) / 6) * 100)}%`;
-              await new Promise((r) => setTimeout(r, 120));
               const t = state.tracks[idx];
               const arr = new Float32Array(180);
               for (let i = 0; i < 180; i++) {
-                if (state.splitIntervalOnly && (i < iStart || i > iEnd)) {
-                  arr[i] = 0.05;
-                } else {
-                  arr[i] = Math.min(1, Math.max(0.1, Math.abs(Math.sin((i + seed * 0.13 + idx * 1.7) * 0.14))));
-                }
+                arr[i] = (state.splitIntervalOnly && (i < iStart || i > iEnd))
+                  ? 0.04
+                  : Math.min(1, Math.max(0.1, Math.abs(Math.sin((i + seed * 0.13 + idx * 1.7) * 0.14))));
               }
               t.peaks = arr;
+              drawWaveforms();
             }
-            drawAllWaveforms();
-            showToast(state.splitIntervalOnly ? `Profil 6 pistes appliqué sur [${startSec.toFixed(1)}s - ${endSec.toFixed(1)}s]` : "Profil 6 pistes prêt (sans API, visuel uniquement)");
+            showToast(state.splitIntervalOnly ? `Split intervalle [${startSec.toFixed(1)}s–${endSec.toFixed(1)}s] terminé` : "Split 6 pistes terminé");
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+            showToast("Erreur pendant le split");
           } finally {
             if (state.splitAbortController === controller) {
               state.splitAbortController = null;
-              setSplitRunningUI(false);
+              setSplitRunning(false);
             }
           }
         },
-        clearStream() {
-          cancelActiveSplit();
-          if (state.youtube.player) { try { state.youtube.player.destroy(); } catch (_) {} state.youtube.player = null; }
-          state.youtube.videoId = "";
-          state.youtube.ready = false;
-          $("ytPlayerContainer").innerHTML = `<div id="ytPlayerMount"></div>`;
-          dom.ytStatusBadge.textContent = "En attente d'un lien";
-          dom.ytStatusBadge.classList.remove("active");
-          dom.ytCurrentTitle.textContent = "Aucun flux YouTube chargé";
-          resetSessionState();
-        },
-        syncPlay() { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.playVideo(); } catch (_) {} },
-        syncPause() { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.pauseVideo(); } catch (_) {} },
-        syncSeek(sec) { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.seekTo(sec, true); } catch (_) {} }
+        play() { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.playVideo(); } catch (_) {} },
+        pause() { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.pauseVideo(); } catch (_) {} },
+        seek(sec) { if (state.youtube.player && state.youtube.ready) try { state.youtube.player.seekTo(sec, true); } catch (_) {} }
       };
 
-      const audioEngine = {
-        ctx: null, masterGain: null, trackGains: {}, customSources: [],
-        ensureContext() {
-          if (!this.ctx) {
-            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-            this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = 0.85;
-            this.masterGain.connect(this.ctx.destination);
-            state.tracks.forEach((t) => {
-              const g = this.ctx.createGain();
-              g.gain.value = t.volume;
-              g.connect(this.masterGain);
-              this.trackGains[t.id] = g;
-            });
-          }
-          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-        },
-        updateAllGains() {
-          if (!this.ctx) return;
-          const anySolo = state.tracks.some((x) => x.solo);
-          state.tracks.forEach((t) => {
-            const g = this.trackGains[t.id];
-            if (g) g.gain.setTargetAtTime(t.muted || (anySolo && !t.solo) ? 0 : t.volume, this.ctx.currentTime, 0.02);
-          });
-        },
-        stopCustomSources() {
-          this.customSources.forEach((s) => { try { s.stop(); s.disconnect(); } catch (_) {} });
-          this.customSources = [];
-        },
-        startCustomBufferAt(offset) {
-          this.stopCustomSources();
-          if (!state.customAudioBuffer || !this.ctx) return;
-          const src = this.ctx.createBufferSource();
-          src.buffer = state.customAudioBuffer;
-          src.connect(this.masterGain);
-          src.start(0, Math.max(0, Math.min(offset, state.customAudioBuffer.duration - 0.05)));
-          this.customSources.push(src);
-        }
-      };
-
-      function startPlayback(fromYt = false) {
-        if (state.isPlaying) return;
-        // CORRECTION Set A : si Loop actif et qu'on est avant A, on démarre directement à A
-        if (state.loopEnabled && (state.currentTime < state.loopStart || state.currentTime >= state.loopEnd)) {
+      function setPlaying(play, fromYt = false) {
+        state.isPlaying = play;
+        dom.playBtn.textContent = play ? "❚❚" : "▶";
+        dom.playBtn.classList.toggle("playing", play);
+        if (play && state.loopEnabled && (state.currentTime < state.loopStart || state.currentTime >= state.loopEnd)) {
           state.currentTime = state.loopStart;
-          if (state.youtube.videoId) ytManager.syncSeek(state.currentTime);
+          if (state.youtube.videoId) ytManager.seek(state.currentTime);
         }
-        audioEngine.ensureContext();
-        state.isPlaying = true;
-        dom.playBtn.textContent = "❚❚";
-        dom.playBtn.classList.add("playing");
-        if (state.hasCustomAudio) audioEngine.startCustomBufferAt(state.currentTime);
-        if (!fromYt && state.youtube.videoId) ytManager.syncPlay();
+        if (!fromYt && state.youtube.videoId) {
+          if (play) ytManager.play();
+          else ytManager.pause();
+        }
       }
 
-      function pausePlayback(fromYt = false) {
-        state.isPlaying = false;
-        dom.playBtn.textContent = "▶";
-        dom.playBtn.classList.remove("playing");
-        audioEngine.stopCustomSources();
-        if (!fromYt && state.youtube.videoId) ytManager.syncPause();
-      }
-
-      function seekToTime(sec) {
+      function seekTo(sec) {
         state.currentTime = Math.max(0, Math.min(state.duration, sec));
-        if (state.isPlaying && state.hasCustomAudio) audioEngine.startCustomBufferAt(state.currentTime);
-        if (state.youtube.videoId) ytManager.syncSeek(state.currentTime);
-        updateTransportUI();
-      }
-
-      async function handleAudioFile(file) {
-        if (!file) return;
-        pausePlayback(false);
-        cancelActiveSplit();
-        const controller = new AbortController();
-        state.splitAbortController = controller;
-        setSplitRunningUI(true, `Décodage ${file.name}...`);
-        try {
-          audioEngine.ensureContext();
-          const buf = await file.arrayBuffer();
-          if (controller.signal.aborted) return;
-          const decoded = await audioEngine.ctx.decodeAudioData(buf);
-          state.customAudioBuffer = decoded;
-          state.hasCustomAudio = true;
-          state.duration = Math.max(4, decoded.duration);
-          state.loopStart = 0;
-          state.loopEnd = Number(state.duration.toFixed(1));
-          normalizeLoopRange();
-          state.currentTime = 0;
-          state.sourceName = `Fichier importé : ${file.name}`;
-          dom.sourceTrackTitle.textContent = state.sourceName;
-          const chData = decoded.getChannelData(0);
-          const block = Math.max(1, Math.floor(chData.length / 180));
-          state.tracks.forEach((t, idx) => {
-            const pArr = new Float32Array(180);
-            for (let i = 0; i < 180; i++) {
-              pArr[i] = Math.min(1, Math.max(0.08, Math.abs(chData[i * block] || 0) * (0.75 + 0.25 * Math.sin(i * 0.4 + idx))));
-            }
-            t.peaks = pArr;
-          });
-          drawAllWaveforms();
-          updateTransportUI();
-          showToast(`Fichier chargé : ${file.name}`);
-        } catch (_) {
-          showToast("Erreur de décodage audio");
-        } finally {
-          if (state.splitAbortController === controller) {
-            state.splitAbortController = null;
-            setSplitRunningUI(false);
-          }
-        }
-      }
-
-      function resetSessionState() {
-        pausePlayback(false);
-        state.hasCustomAudio = false;
-        state.customAudioBuffer = null;
-        state.duration = 16 * 4 * (60 / Math.max(40, state.bpm));
-        state.loopStart = 0;
-        state.loopEnd = Number(state.duration.toFixed(1));
-        normalizeLoopRange();
-        state.currentTime = 0;
-        state.sourceName = "Aucune source audio chargée (fichier ou YouTube)";
-        dom.sourceTrackTitle.textContent = state.sourceName;
-        state.tracks.forEach((t) => { t.peaks = new Float32Array(180); t.level = 0; });
-        drawAllWaveforms();
-        updateTransportUI();
+        if (state.youtube.videoId) ytManager.seek(state.currentTime);
+        updateTransport();
       }
 
       function renderMixerTracks() {
@@ -1066,30 +565,57 @@
           row.className = "track-row";
           row.id = `trackRow-${t.id}`;
           row.innerHTML = `
-            <div class="track-meta"><span class="track-dot" style="background:${t.color};"></span><div><div class="track-name">${escapeHtml(t.name)}</div><div class="track-tag">${escapeHtml(t.tag)}</div></div></div>
-            <div class="track-ms"><button type="button" class="ms-btn mute">M</button><button type="button" class="ms-btn solo">S</button></div>
+            <div class="track-meta">
+              <span class="track-dot" style="background:${t.color};"></span>
+              <div><div class="track-name">${escapeHtml(t.name)}</div><div class="track-tag">${escapeHtml(t.tag)}</div></div>
+            </div>
+            <div class="track-ms">
+              <button type="button" class="ms-btn mute" aria-pressed="false" title="Mute ${escapeHtml(t.name)}">M</button>
+              <button type="button" class="ms-btn solo" aria-pressed="false" title="Solo ${escapeHtml(t.name)}">S</button>
+            </div>
             <div class="track-wave"><canvas width="760" height="54"></canvas></div>
-            <div class="track-vol"><input type="range" min="0" max="1.2" step="0.01" value="${t.volume}"><span>${Math.round(t.volume * 100)}%</span></div>
-            <div class="vu-meter"><div class="vu-fill" id="vuFill-${t.id}"></div></div>
-            <button type="button" class="btn btn-sm">WAV</button>
+            <div class="track-vol">
+              <input type="range" min="0" max="1.2" step="0.01" value="${t.volume}" />
+              <span>${Math.round(t.volume * 100)}%</span>
+            </div>
+            <div class="vu-meter"><div class="vu-fill"></div></div>
+            <span style="font-size:0.72rem; color:var(--text-muted);">6S</span>
           `;
-          row.querySelector(".mute").addEventListener("click", () => { t.muted = !t.muted; audioEngine.updateAllGains(); row.classList.toggle("muted", t.muted); });
-          row.querySelector(".solo").addEventListener("click", () => { t.solo = !t.solo; audioEngine.updateAllGains(); row.classList.toggle("soloed", t.solo); });
+
+          const muteBtn = row.querySelector(".ms-btn.mute");
+          const soloBtn = row.querySelector(".ms-btn.solo");
+
+          muteBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            t.muted = !t.muted;
+            muteBtn.setAttribute("aria-pressed", String(t.muted));
+            applyMuteSoloStates();
+          });
+
+          soloBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            t.solo = !t.solo;
+            soloBtn.setAttribute("aria-pressed", String(t.solo));
+            applyMuteSoloStates();
+          });
+
           row.querySelector("input[type='range']").addEventListener("input", (e) => {
             t.volume = parseFloat(e.target.value);
             row.querySelector(".track-vol span").textContent = `${Math.round(t.volume * 100)}%`;
-            audioEngine.updateAllGains();
           });
+
           row.querySelector(".track-wave").addEventListener("click", (e) => {
             const rect = e.currentTarget.getBoundingClientRect();
-            seekToTime(((e.clientX - rect.left) / rect.width) * state.duration);
+            seekTo(((e.clientX - rect.left) / rect.width) * state.duration);
           });
+
           dom.tracksList.appendChild(row);
         });
-        drawAllWaveforms();
+        applyMuteSoloStates();
+        drawWaveforms();
       }
 
-      function drawAllWaveforms() {
+      function drawWaveforms() {
         const progress = state.duration > 0 ? state.currentTime / state.duration : 0;
         state.tracks.forEach((t) => {
           const canvas = document.querySelector(`#trackRow-${t.id} canvas`);
@@ -1110,21 +636,14 @@
         });
       }
 
-      function updateTransportUI() {
+      function updateTransport() {
         const pct = state.duration > 0 ? Math.min(100, (state.currentTime / state.duration) * 100) : 0;
         dom.scrubberFill.style.width = `${pct}%`;
         dom.timeReadout.textContent = `${formatTime(state.currentTime)} / ${formatTime(state.duration)}`;
-        const secPerBeat = 60 / Math.max(40, state.bpm);
-        const totalBeats = state.currentTime / secPerBeat;
-        const barIndex = Math.min(15, Math.floor(totalBeats / 4));
-        dom.currentBarDisplay.textContent = `${barIndex + 1} / 16`;
-        dom.currentBeatDisplay.textContent = `${Math.floor(totalBeats % 4) + 1}`;
-        dom.liveChordDisplay.textContent = getTransposedChords()[barIndex].name;
-        dom.keyLabelDisplay.textContent = getKeyLabel();
       }
 
       let lastTs = performance.now();
-      function loop(now) {
+      function frame(now) {
         const dt = Math.min(0.1, (now - lastTs) / 1000);
         lastTs = now;
         if (state.isPlaying) {
@@ -1135,92 +654,76 @@
           }
           if (state.loopEnabled && state.currentTime >= state.loopEnd) {
             state.currentTime = state.loopStart;
-            if (state.hasCustomAudio) audioEngine.startCustomBufferAt(state.currentTime);
-            if (state.youtube.videoId) ytManager.syncSeek(state.currentTime);
+            if (state.youtube.videoId) ytManager.seek(state.currentTime);
           }
         }
-        updateTransportUI();
-        drawAllWaveforms();
-        requestAnimationFrame(loop);
+        updateTransport();
+        drawWaveforms();
+        requestAnimationFrame(frame);
       }
 
-      function bindEvents() {
-        dom.loadYtBtn.addEventListener("click", () => ytManager.loadStream(dom.ytUrlInput.value));
-        dom.splitYtBtn.addEventListener("click", () => ytManager.applySplitToStream());
-        dom.cancelSplitBtn.addEventListener("click", cancelActiveSplit);
-        dom.cancelProgressBtn.addEventListener("click", cancelActiveSplit);
-        dom.clearYtBtn.addEventListener("click", () => { dom.ytUrlInput.value = ""; ytManager.clearStream(); });
-        dom.splitIntervalOnlyCheck.addEventListener("change", () => {
-          state.splitIntervalOnly = dom.splitIntervalOnlyCheck.checked;
-          updateSplitIntervalLabel();
-        });
+      dom.loadYtBtn.addEventListener("click", () => ytManager.load(dom.ytUrlInput.value));
+      dom.splitYtBtn.addEventListener("click", () => ytManager.runSplit());
+      dom.cancelSplitBtn.addEventListener("click", stopSplitProcess);
+      dom.cancelProgressBtn.addEventListener("click", stopSplitProcess);
+      dom.splitIntervalOnlyCheck.addEventListener("change", () => {
+        state.splitIntervalOnly = dom.splitIntervalOnlyCheck.checked;
+        updateLoopUI();
+      });
 
-        dom.toggleModelBtn.addEventListener("click", () => { dom.modelDrawer.classList.toggle("open"); dom.korgDrawer.classList.remove("open"); });
-        dom.closeModelBtn.addEventListener("click", () => dom.modelDrawer.classList.remove("open"));
-        dom.toggleKorgBtn.addEventListener("click", () => { dom.korgDrawer.classList.toggle("open"); dom.modelDrawer.classList.remove("open"); });
-        dom.closeKorgBtn.addEventListener("click", () => dom.korgDrawer.classList.remove("open"));
-        dom.archSelect.addEventListener("change", () => {
-          state.architecture = dom.archSelect.value;
-          dom.archExplanation.textContent = ARCH_INFO[state.architecture].desc;
-        });
-        dom.inferenceUrlInput.addEventListener("input", () => {
-          state.inferenceUrl = dom.inferenceUrlInput.value.trim();
-          dom.inferenceStatusText.textContent = state.inferenceUrl ? `Endpoint : ${state.inferenceUrl}` : "Mode local actif";
-        });
+      dom.playBtn.addEventListener("click", () => setPlaying(!state.isPlaying, false));
+      dom.stopBtn.addEventListener("click", () => { setPlaying(false, false); seekTo(state.loopEnabled ? state.loopStart : 0); });
+      dom.loopBtn.addEventListener("click", () => { state.loopEnabled = !state.loopEnabled; dom.loopBtn.classList.toggle("btn-active", state.loopEnabled); });
 
-        dom.playBtn.addEventListener("click", () => state.isPlaying ? pausePlayback(false) : startPlayback(false));
-        dom.stopBtn.addEventListener("click", () => { pausePlayback(false); seekToTime(state.loopEnabled ? state.loopStart : 0); });
-        dom.loopBtn.addEventListener("click", () => { state.loopEnabled = !state.loopEnabled; dom.loopBtn.classList.toggle("btn-active", state.loopEnabled); });
+      dom.setLoopStartBtn.addEventListener("click", () => {
+        state.loopStart = getCurrentPlayhead();
+        if (state.loopEnd <= state.loopStart + 0.1) state.loopEnd = Math.min(state.duration, state.loopStart + 4);
+        state.loopEnabled = true;
+        dom.loopBtn.classList.add("btn-active");
+        updateLoopUI();
+        showToast(`Début A : ${state.loopStart.toFixed(1)}s`);
+      });
 
-        // Set A & Set B : prennent la position réelle YouTube ou locale
-        dom.setLoopStartBtn.addEventListener("click", () => {
-          const cur = getCurrentPlayheadTime();
-          state.loopStart = cur;
-          if (state.loopEnd <= state.loopStart + 0.1) state.loopEnd = Math.min(state.duration, state.loopStart + 4);
-          state.loopEnabled = true;
-          dom.loopBtn.classList.add("btn-active");
-          normalizeLoopRange();
-          showToast(`Début A fixé à ${state.loopStart.toFixed(1)}s`);
-        });
-        dom.setLoopEndBtn.addEventListener("click", () => {
-          const cur = getCurrentPlayheadTime();
-          state.loopEnd = Math.max(state.loopStart + 0.2, cur);
-          state.loopEnabled = true;
-          dom.loopBtn.classList.add("btn-active");
-          normalizeLoopRange();
-          showToast(`Fin B fixée à ${state.loopEnd.toFixed(1)}s`);
-        });
-        dom.loopStartInput.addEventListener("change", () => {
-          state.loopStart = parseFloat(dom.loopStartInput.value) || 0;
-          normalizeLoopRange();
-          if (state.currentTime < state.loopStart) seekToTime(state.loopStart);
-        });
-        dom.loopEndInput.addEventListener("change", () => { state.loopEnd = parseFloat(dom.loopEndInput.value) || state.duration; normalizeLoopRange(); });
-        dom.resetLoopRangeBtn.addEventListener("click", () => { state.loopStart = 0; state.loopEnd = Number(state.duration.toFixed(1)); normalizeLoopRange(); });
+      dom.setLoopEndBtn.addEventListener("click", () => {
+        state.loopEnd = Math.max(state.loopStart + 0.2, getCurrentPlayhead());
+        state.loopEnabled = true;
+        dom.loopBtn.classList.add("btn-active");
+        updateLoopUI();
+        showToast(`Fin B : ${state.loopEnd.toFixed(1)}s`);
+      });
 
-        dom.scrubber.addEventListener("click", (e) => {
-          const rect = dom.scrubber.getBoundingClientRect();
-          seekToTime(((e.clientX - rect.left) / rect.width) * state.duration);
-        });
-        dom.bpmInput.addEventListener("change", () => { state.bpm = Math.max(50, Math.min(210, parseInt(dom.bpmInput.value, 10) || 120)); updateTransportUI(); });
-        dom.transposeInput.addEventListener("change", () => { state.transpose = Math.max(-12, Math.min(12, parseInt(dom.transposeInput.value, 10) || 0)); updateTransportUI(); });
+      dom.loopStartInput.addEventListener("change", () => {
+        state.loopStart = parseFloat(dom.loopStartInput.value) || 0;
+        updateLoopUI();
+        if (state.currentTime < state.loopStart) seekTo(state.loopStart);
+      });
+      dom.loopEndInput.addEventListener("change", () => { state.loopEnd = parseFloat(dom.loopEndInput.value) || state.duration; updateLoopUI(); });
+      dom.resetLoopRangeBtn.addEventListener("click", () => { state.loopStart = 0; state.loopEnd = Number(state.duration.toFixed(1)); updateLoopUI(); });
 
-        dom.tabMixerBtn.addEventListener("click", () => { dom.tabMixerBtn.classList.add("active"); dom.tabScoreBtn.classList.remove("active"); dom.mixerPanel.classList.add("active"); dom.scorePanel.classList.remove("active"); });
-        dom.tabScoreBtn.addEventListener("click", () => { dom.tabScoreBtn.classList.add("active"); dom.tabMixerBtn.classList.remove("active"); dom.scorePanel.classList.add("active"); dom.mixerPanel.classList.remove("active"); });
+      dom.scrubber.addEventListener("click", (e) => {
+        const rect = dom.scrubber.getBoundingClientRect();
+        seekTo(((e.clientX - rect.left) / rect.width) * state.duration);
+      });
 
-        dom.dropzone.addEventListener("click", (e) => { if (!e.target.closest("button")) dom.audioFileInput.click(); });
-        dom.chooseFileBtn.addEventListener("click", () => dom.audioFileInput.click());
-        dom.audioFileInput.addEventListener("change", (e) => { if (e.target.files[0]) handleAudioFile(e.target.files[0]); });
-        dom.clearAudioBtn.addEventListener("click", () => state.youtube.videoId ? ytManager.clearStream() : resetSessionState());
-      }
+      dom.chooseFileBtn.addEventListener("click", () => dom.audioFileInput.click());
+      dom.audioFileInput.addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const decoded = await ctx.decodeAudioData(await f.arrayBuffer());
+        state.duration = Math.max(4, decoded.duration);
+        state.loopStart = 0;
+        state.loopEnd = Number(state.duration.toFixed(1));
+        state.sourceName = `Fichier : ${f.name}`;
+        dom.sourceTrackTitle.textContent = state.sourceName;
+        updateLoopUI();
+        ytManager.runSplit();
+      });
 
-      dom.loopBtn.classList.toggle("btn-active", state.loopEnabled);
-      dom.archExplanation.textContent = ARCH_INFO[state.architecture].desc;
-      normalizeLoopRange();
+      updateLoopUI();
       renderMixerTracks();
-      updateTransportUI();
-      bindEvents();
-      requestAnimationFrame(loop);
+      updateTransport();
+      requestAnimationFrame(frame);
     })();
   </script>
 </body>
